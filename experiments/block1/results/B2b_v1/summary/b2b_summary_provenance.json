@@ -1,0 +1,115 @@
+{
+  "experiment": "B2b",
+  "finished": "2026-11-17 13:52:55",
+  "seconds": 2,
+  "host": "gpu-node",
+  "slurm_job": "6886",
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "D1": {
+      "delta": -0.09548975030581157,
+      "ci_low": -0.10806203820018212,
+      "ci_high": -0.08291746241144102,
+      "p_t": 3.623692438495036e-09,
+      "p_w": 0.00048828125,
+      "p_t_adj": 1.4494769753980144e-08,
+      "verdict": "confirmed",
+      "id": "D1",
+      "variant": "rgcn_ctx4",
+      "reference": "B2:distmult_ctx4",
+      "alternative": "two-sided"
+    },
+    "D2": {
+      "delta": -0.0013677577177683513,
+      "ci_low": -0.019429469369989967,
+      "ci_high": 0.016693953934453262,
+      "p_t": 0.564674498179596,
+      "p_w": 0.809814453125,
+      "p_t_adj": 0.564674498179596,
+      "verdict": "not confirmed",
+      "id": "D2",
+      "variant": "rgcn_ctx4",
+      "reference": "E1_rgcn",
+      "alternative": "greater"
+    },
+    "D3": {
+      "delta": -0.007049188017845154,
+      "ci_low": -0.013649209480458353,
+      "ci_high": -0.00044916655523195414,
+      "p_t": 0.0384347590972716,
+      "p_w": 0.04248046875,
+      "p_t_adj": 0.0768695181945432,
+      "verdict": "not confirmed",
+      "id": "D3",
+      "variant": "distmult_ctx8",
+      "reference": "B2:distmult_ctx4",
+      "alternative": "two-sided"
+    },
+    "D4": {
+      "delta": -0.019014768302440643,
+      "ci_low": -0.02437724289255339,
+      "ci_high": -0.013652293712327897,
+      "p_t": 8.25854440470064e-06,
+      "p_w": 0.0009765625,
+      "p_t_adj": 2.477563321410192e-05,
+      "verdict": "confirmed",
+      "id": "D4",
+      "variant": "distmult_ctx16",
+      "reference": "B2:distmult_ctx4",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/block1/prereg/PREREG_B2b.json"
+    },
+    {
+      "item": "DTI rgcn_ctx4: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DTI distmult_ctx8: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DTI distmult_ctx16: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn_ctx4'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult_ctx8'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult_ctx16'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

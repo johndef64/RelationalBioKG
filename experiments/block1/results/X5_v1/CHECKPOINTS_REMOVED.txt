@@ -1,0 +1,31 @@
+Checkpoints removed 2026-11-23 (user decision; shared disk at 100%).
+Removed only for runs whose per-triple ranks exist and reproduce the MRR in the metrics file (|diff| <= 1e-6).
+Kept: 0 runs without rank dumps (their .pt is the only way to compute per-triple ranks).
+
+bytes	removed file
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s00/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s01/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s02/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s03/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s04/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s05/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s06/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s07/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s08/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s09/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s10/rgcn_invdeg_run0.pt
+56940880	results/X5_v1/runs/dti_rgcn_invdeg_s11/rgcn_invdeg_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s00/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s01/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s02/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s03/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s04/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s05/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s06/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s07/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s08/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s09/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s10/rgcn_symnorm_run0.pt
+56940895	results/X5_v1/runs/dti_rgcn_symnorm_s11/rgcn_symnorm_run0.pt
+
+kept runs:

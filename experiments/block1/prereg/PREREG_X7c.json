@@ -1,0 +1,46 @@
+{
+  "experiment": "X7c — Task B, new diseases (split x7b): does the Mondo hierarchy as context make a never-seen disease predictable?",
+  "task": "TREATS (Task B)",
+  "written": "2026-11-18, after reading X7 and before any X7c training (pilots only check that the graph and split load)",
+  "plan": "future_works/04_TODO_blocco1.md (X7 follow-up); docs/block1/10_X7_split_per_malattia.md, 'Cosa segue'",
+
+  "motivation": "X7 (pre-registered): on split x7b, whose 902 test diseases have no training indication, R-GCN reaches MRR 0.002 and DistMult 0.044, against 0.019 for popularity (H4 not confirmed). The R-GCN fits the training graph while its validation AUROC on new diseases falls below 0.5. Yet 83.1% of the x7b test pairs have a Mondo parent/child among the same drug's training indications, and the Task B graph contains no disease-disease edge, so no model can use that. X7c adds the hierarchy to the graph (relation DISEASE_ISA, nearest Mondo ancestors among the graph's diseases, experiments/block1/x7c_make_graph.py) and asks whether context of the right kind makes the inductive case solvable.",
+
+  "design": {
+    "graph": "experiments/block1/cache/pkt_taskB_treats_mondo.tsv.zip = Task B graph + DISEASE_ISA edges (report next to it); TREATS and every other edge unchanged",
+    "split": "experiments/block1/splits/x7b_TREATS.tsv.gz (as X7, by entity name): train/val/test pairs identical to X7 x7b",
+    "cells": {
+      "rgcn_x7b_mondo": "E1 R-GCN (flags and config unchanged) on the graph with the hierarchy",
+      "distmult_x7b_ctx4": "E1 DistMult + context loss ratio 4 (b1_context.py, as B2) on the ORIGINAL graph: does context supervision alone (phenotypes, genes) give a new disease an embedding?",
+      "distmult_x7b_mondo_ctx4": "E1 DistMult + context loss ratio 4 on the graph with the hierarchy"
+    },
+    "references": "X7 rgcn_x7b and distmult_x7b (same split, same seeds: paired)",
+    "training": "bx_run.py --exp X7c -> train_b1.py --split_file [--tsv] [--context_loss 4], --deterministic, 12 seeds 42-53, E1 flags (early stopping patience 50), no new hyperparameter search"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "M1", "variant": "rgcn_x7b_mondo", "reference": "X7:rgcn_x7b", "alternative": "greater"},
+      {"id": "M2", "variant": "distmult_x7b_mondo_ctx4", "reference": "X7c:distmult_x7b_ctx4", "alternative": "greater"},
+      {"id": "M3", "variant": "distmult_x7b_ctx4", "reference": "X7:distmult_x7b", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported); cells on the same split are paired by seed",
+    "multiplicity": "Holm over M1-M3",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": ["each cell against the x7b popularity floor 0.019 (X7heur_v1)", "rgcn_x7b_mondo vs distmult_x7b_mondo_ctx4", "AUROC, Hits@k, best epoch"],
+
+  "predictions": {
+    "M1": "R-GCN with the hierarchy rises clearly above X7 (0.002) and above popularity (0.019): between 0.05 and 0.30, since a new disease is one hop from its nearest known relative",
+    "M2": "the hierarchy adds to DistMult with context loss: +0.02 or more",
+    "M3": "context supervision without the hierarchy does not help much on new diseases: within +/-0.02 of X7 DistMult (0.044)",
+    "absolute": "every X7c cell stays far below the E1-split levels (< 0.40)"
+  },
+  "decision_rules": {
+    "M1 confirmed": "context of the right kind makes the inductive case solvable for the encoder: report as the positive counterpart of X7 H4 (thesis item N1); X3 (encoder weighted on unsupervised nodes) is tested on x7b with the hierarchy as well.",
+    "M1 not confirmed": "the R-GCN as configured cannot use even one-hop relatives of a new disease: the self term of an untrained embedding dominates (B1, B3); X3 becomes the direct test.",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

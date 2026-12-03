@@ -1,0 +1,41 @@
+{
+  "experiment": "X5 — hub control in the R-GCN aggregation, Task A: does weighting hub neighbours less reduce the confusion between relatives?",
+  "task": "DTI (Task A)",
+  "written": "2026-11-18, after reading B3 and before any X5 training (a pilot only checks the model)",
+  "plan": "future_works/04_TODO_blocco1.md (X5); future_works/MAPPA.md (X5 b)",
+
+  "motivation": "The v1 R-GCN layer averages the messages of each relation (row normalisation), so a hub neighbour (a GO term or pathway shared by hundreds of proteins) weighs as much as a specific one. On Task A the thesis finds that the proteins ranked above the true target are its relatives (family 11.8x, pathway 5.8x the random rate) and phase A (A3) that R-GCN makes relatives more alike in the decoder space. X5 changes only the normalisation. Task B is not run: B3 showed that removing the neighbour term entirely leaves the Task B R-GCN unchanged (Delta -0.001), so reweighting its neighbours cannot matter there. RGAT (X5 a) is not run: it has no tuned configuration, and tuning it belongs to HPO v2.",
+
+  "design": {
+    "cells": {
+      "rgcn_symnorm": "E1 R-GCN with symmetric normalisation 1 / sqrt(d_r(i) c_r(j)) (b1_models.NormRGCNConv 'sym')",
+      "rgcn_invdeg": "E1 R-GCN in which each neighbour weighs 1 / c_r(j) and each row is renormalised to sum 1: hubs count less (NormRGCNConv 'invdeg')"
+    },
+    "fixed": "E1 R-GCN config, recipe and flags of Task A (patience 50), --deterministic, 12 seeds 42-53 paired with E1; v1 parameters and initialisation (class swap); unit tests in test_b1_models.py",
+    "strata": "per-triple ranks by b1_dump_ranks.py"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "Z1", "task": "DTI", "variant": "rgcn_symnorm", "reference": "E1_rgcn", "alternative": "two-sided"},
+      {"id": "Z2", "task": "DTI", "variant": "rgcn_invdeg", "reference": "E1_rgcn", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported)",
+    "multiplicity": "Holm over Z1-Z2",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": ["Hits@1 and Hits@10 (confusion between relatives shows at the top of the list)", "strata: drugs with known targets, with context but no known target", "AUROC"],
+
+  "predictions": {
+    "Z1": "symmetric normalisation within +/-0.02 of E1 R-GCN",
+    "Z2": "inverse-degree weighting gains a little, +0.00 to +0.03, mostly in Hits@1",
+    "strata": "the drugs with context but no known target keep the R-GCN level (>= 0.12) in both cells"
+  },
+  "decision_rules": {
+    "Z2 gain >= 0.02": "the hub weighting enters the HPO v2 search space of the encoder",
+    "both equivalent": "the confusion between relatives is not a hub effect; the normalisation stays as in v1",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "experiment": "X1 — richer decoders for the encoder-free model: ComplEx and RotatE against the thesis DistMult",
+  "task": "DTI (Task A) and TREATS (Task B)",
+  "written": "2026-11-18, before any X1 training (pilots only check the models)",
+  "plan": "future_works/04_TODO_blocco1.md (X1, lowest priority); future_works/MAPPA.md (X1)",
+
+  "motivation": "Every model of the thesis shares the DistMult decoder, which is symmetric in head and tail. Phase A gave no reason to expect a gain from a richer decoder on a bipartite target relation (type-constrained pools make the symmetry harmless), so X1 runs last and small: it closes the question at the cost of one pre-registered comparison per decoder and task.",
+
+  "design": {
+    "cells": {
+      "complex": "encoder-free ComplEx (b1_models.ComplexKGE 'complex'), k = d/2 complex dimensions, init as the v1 DistMult",
+      "rotate": "encoder-free RotatE (margin 9, entity init U(-(9+2)/k, (9+2)/k), phases U(-pi, pi)); the phases are not L2-penalised"
+    },
+    "fixed": "E1 DistMult config, recipe and flags of each task (same entity parameter count, same budget: 1500 epochs, patience 50), --deterministic, 12 seeds 42-53 paired with E1 DistMult",
+    "known_limits": "the recipe was tuned for DistMult (focal loss, adversarial negatives, lr): RotatE in particular is usually trained with a margin loss and its own self-adversarial temperature; no decoder-specific tuning here (HPO v2). Task B DistMult runs reach the 1500-epoch cap (X2 measures what that costs); the same budget is kept here for a paired comparison with E1."
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "W1", "task": "DTI", "variant": "complex", "reference": "E1_distmult", "alternative": "two-sided"},
+      {"id": "W2", "task": "TREATS", "variant": "complex", "reference": "E1_distmult", "alternative": "two-sided"},
+      {"id": "W3", "task": "DTI", "variant": "rotate", "reference": "E1_distmult", "alternative": "two-sided"},
+      {"id": "W4", "task": "TREATS", "variant": "rotate", "reference": "E1_distmult", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported)",
+    "multiplicity": "Holm over W1-W4",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": ["AUROC, Hits@1, Hits@10", "Task A strata (drugs with / without known targets)", "best epoch"],
+
+  "predictions": {
+    "W1, W2": "ComplEx within +/-0.02 of DistMult on both tasks (equivalence possible)",
+    "W3, W4": "RotatE below DistMult under the DistMult recipe, by 0.02 or more",
+    "strata": "no decoder helps drugs without known targets (encoder-free models stay near 0.01 there)"
+  },
+  "decision_rules": {
+    "a decoder gains >= 0.02": "it enters HPO v2 as a decoder option (also behind the encoder)",
+    "otherwise": "the DistMult decoder stays; X1 is closed",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

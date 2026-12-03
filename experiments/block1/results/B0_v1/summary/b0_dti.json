@@ -1,0 +1,367 @@
+{
+  "task": "DTI",
+  "binding": true,
+  "epochs": 1500,
+  "verdict": "PASS",
+  "checks": [
+    [
+      "PYTHONHASHSEED=0",
+      true,
+      "0"
+    ],
+    [
+      "E1 params",
+      true,
+      "models/dti_pkt_taskA_dti.tsv_20260918_130755/rgcn_params.json"
+    ],
+    [
+      "E1 is R-GCN on this task",
+      true,
+      "model rgcn, task DTI"
+    ],
+    [
+      "E1 used no flag that train_b1.py fixes",
+      true,
+      ""
+    ],
+    [
+      "E1 was trained without --deterministic (so it is an information-only reference)",
+      true,
+      ""
+    ],
+    [
+      "task graph",
+      true,
+      "dataset/PKT_subgraphs/pkt_taskA_dti.tsv.zip"
+    ],
+    [
+      "config with an rgcn block",
+      true,
+      "PKT-DTI-best-v2b"
+    ],
+    [
+      "E1 metrics",
+      true,
+      "models/dti_pkt_taskA_dti.tsv_20260918_130755/rgcn_metrics.json"
+    ],
+    [
+      "E1 metrics hold 12 seeds starting at 42",
+      true,
+      ""
+    ],
+    [
+      "script train_and_eval.py",
+      true,
+      ""
+    ],
+    [
+      "script experiments/block1/train_b1.py",
+      true,
+      ""
+    ],
+    [
+      "script experiments/block1/b1_models.py",
+      true,
+      ""
+    ],
+    [
+      "torch importable",
+      true,
+      "cuda available: True"
+    ],
+    [
+      "v1: run finished",
+      true,
+      "exit code 0"
+    ],
+    [
+      "b1: run finished",
+      true,
+      "exit code 0"
+    ],
+    [
+      "b1reg: run finished",
+      true,
+      "exit code 0"
+    ],
+    [
+      "b1: test record identical to v1",
+      true,
+      ""
+    ],
+    [
+      "b1: protocol identical to v1",
+      true,
+      ""
+    ],
+    [
+      "b1: validation trajectory identical to v1",
+      true,
+      "134 validation lines"
+    ],
+    [
+      "b1: checkpoint bit-identical to v1",
+      true,
+      "9 tensors"
+    ],
+    [
+      "b1reg: test record identical to v1",
+      true,
+      ""
+    ],
+    [
+      "b1reg: protocol identical to v1",
+      true,
+      ""
+    ],
+    [
+      "b1reg: validation trajectory identical to v1",
+      true,
+      "134 validation lines"
+    ],
+    [
+      "b1reg: checkpoint bit-identical to v1",
+      true,
+      "9 tensors"
+    ]
+  ],
+  "comparisons": {
+    "b1": {
+      "record_diff": [],
+      "val_lines": [
+        134,
+        134
+      ],
+      "first_val_diff": null,
+      "differing_tensors": [],
+      "keys_equal": true
+    },
+    "b1reg": {
+      "record_diff": [],
+      "val_lines": [
+        134,
+        134
+      ],
+      "first_val_diff": null,
+      "differing_tensors": [],
+      "keys_equal": true
+    }
+  },
+  "vs_E1": {
+    "MRR": {
+      "v1_deterministic": 0.41998881101608276,
+      "E1_seed42": 0.4198414087295532,
+      "E1_mean": 0.4081522027651469,
+      "E1_sd": 0.015611577947969454
+    },
+    "Auroc": {
+      "v1_deterministic": 0.8424224101405268,
+      "E1_seed42": 0.8423797754395876,
+      "E1_mean": 0.8444724581008874,
+      "E1_sd": 0.003953509369255423
+    },
+    "Auprc": {
+      "v1_deterministic": 0.8788250684738159,
+      "E1_seed42": 0.8787980079650879,
+      "E1_mean": 0.8791786730289459,
+      "E1_sd": 0.002731962428996717
+    },
+    "Hits@10": {
+      "v1_deterministic": 0.4789915978908539,
+      "E1_seed42": 0.47920167446136475,
+      "E1_mean": 0.47195378442605335,
+      "E1_sd": 0.009966971396977565
+    },
+    "best_epoch": {
+      "v1_deterministic": 620,
+      "E1_seed42": 620,
+      "E1_mean": 653.75,
+      "E1_sd": 130.71699131399032
+    }
+  },
+  "e1_folder": "models/dti_pkt_taskA_dti.tsv_20260918_130755",
+  "commands": {
+    "v1": [
+      "python",
+      "-u",
+      "train_and_eval.py",
+      "--tsv",
+      "dataset/PKT_subgraphs/pkt_taskA_dti.tsv.zip",
+      "--model",
+      "rgcn",
+      "--task",
+      "DTI",
+      "--config",
+      "PKT-DTI-best-v2b",
+      "--epochs",
+      "1500",
+      "--patience",
+      "50",
+      "--early_stopping",
+      "--min_delta",
+      "0.0",
+      "--validation_size",
+      "0.1",
+      "--test_size",
+      "0.2",
+      "--evaluate_every",
+      "5",
+      "--negative_sampling",
+      "filtered",
+      "--negative_rate",
+      "1",
+      "--oversample_rate",
+      "1",
+      "--undersample_rate",
+      "1.0",
+      "--alpha",
+      "0.25",
+      "--gamma",
+      "3.0",
+      "--alpha_adv",
+      "2.0",
+      "--split_seed",
+      "42",
+      "--select_metric",
+      "mixed",
+      "--train_negative_rate",
+      "auto",
+      "--train_negative_rate_default",
+      "5",
+      "--disjoint_supervision",
+      "0.3",
+      "--dedup_eval",
+      "--warm_eval",
+      "--eval_filtered",
+      "--runs",
+      "1",
+      "--deterministic",
+      "--models_dir",
+      "experiments/block1/results/B0_v1/runs",
+      "--run_name",
+      "dti_v1"
+    ],
+    "b1": [
+      "python",
+      "-u",
+      "experiments/block1/train_b1.py",
+      "--tsv",
+      "dataset/PKT_subgraphs/pkt_taskA_dti.tsv.zip",
+      "--model",
+      "rgcn",
+      "--task",
+      "DTI",
+      "--config",
+      "PKT-DTI-best-v2b",
+      "--epochs",
+      "1500",
+      "--patience",
+      "50",
+      "--early_stopping",
+      "--min_delta",
+      "0.0",
+      "--validation_size",
+      "0.1",
+      "--test_size",
+      "0.2",
+      "--evaluate_every",
+      "5",
+      "--negative_sampling",
+      "filtered",
+      "--negative_rate",
+      "1",
+      "--oversample_rate",
+      "1",
+      "--undersample_rate",
+      "1.0",
+      "--alpha",
+      "0.25",
+      "--gamma",
+      "3.0",
+      "--alpha_adv",
+      "2.0",
+      "--split_seed",
+      "42",
+      "--select_metric",
+      "mixed",
+      "--train_negative_rate",
+      "auto",
+      "--train_negative_rate_default",
+      "5",
+      "--disjoint_supervision",
+      "0.3",
+      "--dedup_eval",
+      "--warm_eval",
+      "--eval_filtered",
+      "--runs",
+      "1",
+      "--deterministic",
+      "--override",
+      "mlp_out_layer=200",
+      "--out_dir",
+      "experiments/block1/results/B0_v1/runs",
+      "--run_name",
+      "dti_b1"
+    ],
+    "b1reg": [
+      "python",
+      "-u",
+      "experiments/block1/train_b1.py",
+      "--tsv",
+      "dataset/PKT_subgraphs/pkt_taskA_dti.tsv.zip",
+      "--model",
+      "rgcn_v1",
+      "--task",
+      "DTI",
+      "--config",
+      "PKT-DTI-best-v2b",
+      "--epochs",
+      "1500",
+      "--patience",
+      "50",
+      "--early_stopping",
+      "--min_delta",
+      "0.0",
+      "--validation_size",
+      "0.1",
+      "--test_size",
+      "0.2",
+      "--evaluate_every",
+      "5",
+      "--negative_sampling",
+      "filtered",
+      "--negative_rate",
+      "1",
+      "--oversample_rate",
+      "1",
+      "--undersample_rate",
+      "1.0",
+      "--alpha",
+      "0.25",
+      "--gamma",
+      "3.0",
+      "--alpha_adv",
+      "2.0",
+      "--split_seed",
+      "42",
+      "--select_metric",
+      "mixed",
+      "--train_negative_rate",
+      "auto",
+      "--train_negative_rate_default",
+      "5",
+      "--disjoint_supervision",
+      "0.3",
+      "--dedup_eval",
+      "--warm_eval",
+      "--eval_filtered",
+      "--runs",
+      "1",
+      "--deterministic",
+      "--out_dir",
+      "experiments/block1/results/B0_v1/runs",
+      "--run_name",
+      "dti_b1reg"
+    ]
+  }
+}

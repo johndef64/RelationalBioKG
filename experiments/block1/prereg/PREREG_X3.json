@@ -1,0 +1,54 @@
+{
+  "experiment": "X3 — hybrid model: a free embedding plus a context term dosed by the node's supervision degree, without the scale symmetry of B1",
+  "task": "DTI (Task A) and TREATS (Task B)",
+  "written": "2026-11-18, after reading B1, B2, B2b, B3, X7 and the first two seeds of X7c rgcn_x7b_mondo (0.0015, 0.0038), and before any X3 training (pilots only check the model and the rank tool)",
+  "plan": "future_works/04_TODO_blocco1.md section 4 (X3); future_works/MAPPA.md (X3, 'attenzioni')",
+
+  "motivation": "No model wins on every stratum. Task A: DistMult with context loss is best on drugs with known targets (0.596), R-GCN on drugs with context but no known target (0.137; B2, B2b). Task B: the R-GCN encoder behaves like a projected free embedding (removing the neighbour term changes nothing, B3) and does not generalise to new diseases even with the Mondo hierarchy in the graph (X7, first seeds of X7c): its self term W_self x_i, an untrained random vector for a never-supervised node, dominates the neighbour term (ratio ~0.5, B1). The ReZero gate of B1 could not dose the neighbour term because of the scale symmetry alpha * W_r. X3 builds the model the hypothesis asks for: z_i = f_i + g(n_i) * u_i with f a free output embedding initialised at zero, u the R-GCN neighbour term WITHOUT the self loop, rescaled by its global RMS (so a common scale of (W_r, b) cannot compensate g: unit test), and g(n) = gamma / (1 + n / kappa) of the training target degree n (learned gamma, kappa), or a constant gamma (control).",
+
+  "design": {
+    "model": "experiments/block1/b1_models.py HybridRGCN (hybrid_kappa, hybrid_const; kappa_init 5); decoder and regularisation of the v1 R-GCN; degrees from the training triples of the split (train_b1.py hands them to the model); unit tests in test_b1_models.py",
+    "cells": {
+      "DTI hybrid_kappa / hybrid_const": "E1 R-GCN config and recipe of Task A, E1 flags, patience 150 (Task A models converge before the cap: E1 median best epoch 587-672)",
+      "TREATS hybrid_kappa / hybrid_const": "E1 R-GCN config with the DistMult recipe of B3 (lr 0.03, reg 0.001, grad norm 1, scheduler gamma 0.997) and the long budget of X2 (3000 epochs, patience 300)",
+      "TREATS hybrid_kappa_x7b_mondo": "as TREATS hybrid_kappa, on split x7b (new diseases) with the Mondo hierarchy in the graph (X7c graph): the inductive case"
+    },
+    "fixed": "every other E1 flag (focal loss as in E1, selection on M, disjoint supervision 0.3), --deterministic, 12 seeds 42-53",
+    "known_limits": "one AdamW for all parameters: weight decay also pulls log_gamma and log_kappa toward 0 (gamma, kappa toward 1); output dimension = the R-GCN one (128), not the DistMult one (Task B 400); no context loss (B2) in the hybrid"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "Y1", "task": "DTI", "variant": "hybrid_kappa", "reference": "E1_rgcn", "alternative": "greater"},
+      {"id": "Y2", "task": "DTI", "variant": "hybrid_kappa", "reference": "X3:hybrid_const", "alternative": "two-sided"},
+      {"id": "Y3", "task": "TREATS", "variant": "hybrid_kappa", "reference": "X2:rgcn_dmopt_long", "alternative": "greater"},
+      {"id": "Y4", "task": "TREATS", "variant": "hybrid_kappa_x7b_mondo", "reference": "X7c:rgcn_x7b_mondo", "alternative": "greater"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported); every pair shares split and seeds",
+    "multiplicity": "Holm over Y1-Y4",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": [
+    "Task A strata from per-triple ranks (b1_dump_ranks.py): drugs with known targets vs E1 DistMult and B2 ctx4; drugs with context but no known target vs E1 R-GCN (0.137) and PPR (0.102)",
+    "TREATS hybrid_kappa vs hybrid_const; vs X2 distmult_long",
+    "hybrid_kappa_x7b_mondo vs the x7b popularity floor 0.019 and X7c DistMult cells",
+    "learned gamma and kappa; weights g on supervised vs unsupervised nodes"
+  ],
+
+  "predictions": {
+    "Y1": "the hybrid beats the thesis R-GCN on Task A: +0.01 to +0.06",
+    "Task A strata": "the hybrid keeps the R-GCN level on drugs without known target (>= 0.12) and reaches the DistMult level on drugs with targets (>= 0.49): the best of both, which no single model of the thesis or of B2b achieves",
+    "Y2": "dosing by degree vs a constant weight: within +/-0.02 overall (the difference, if any, is on the sparse strata)",
+    "Y3": "on Task B the free part removes the encoder bottleneck: hybrid_kappa above rgcn_dmopt_long by 0.10 or more (expected 0.55-0.68; dimension 128 caps it below DistMult 400)",
+    "Y4": "with no self term and the hierarchy, a new disease is represented by its relatives: hybrid_kappa_x7b_mondo clearly above rgcn_x7b_mondo and above the popularity floor (expected 0.03-0.20)",
+    "kappa": "kappa stays finite: g is larger on unsupervised nodes than on supervised ones"
+  },
+  "decision_rules": {
+    "Y1 and the Task A strata confirmed": "the hybrid is the candidate model of block 1 for Task A and enters HPO v2 with the context loss as an option",
+    "Y4 confirmed": "the inductive case is solvable with the right context and the right parametrisation: thesis item N1 gets a positive counterpart",
+    "Y3 not confirmed": "the free part at 128 dimensions is not enough on Task B: HPO v2 puts the output dimension in the search space",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

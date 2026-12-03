@@ -1,0 +1,50 @@
+{
+  "experiment": "X6b — NBFNet on new diseases (x7b + Mondo): 12-seed completion of the exploratory 3-seed cell of X6",
+  "task": "TREATS, split x7b",
+  "written": "2026-11-30, after reading X6 (seeds 42-44: MRR 0.113, 0.171, 0.081) and before training seeds 45-53. Follows the rule written in PREREG_X6: 'Task B x7b + Mondo above 0.10 ... to confirm with 12 seeds if it enters the paper'.",
+  "design": {
+    "cells": {
+      "nbfnet_x7b_mondo": "identical to X6 (same flags, graph, split); seeds 42-44 copied from X6_v1, seeds 45-53 new"
+    },
+    "data": "results/X6b_v1; X6_v1 stays closed"
+  },
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {
+        "id": "N1",
+        "task": "TREATS",
+        "variant": "nbfnet_x7b_mondo",
+        "reference": "X3:hybrid_kappa_x7b_mondo",
+        "alternative": "two-sided"
+      },
+      {
+        "id": "N2",
+        "task": "TREATS",
+        "variant": "nbfnet_x7b_mondo",
+        "reference": "X7c:distmult_x7b_mondo_ctx4",
+        "alternative": "two-sided"
+      }
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported); same split and seeds",
+    "multiplicity": "Holm over N1-N2",
+    "alpha_level": 0.05
+  },
+  "equivalence": {
+    "margin": {
+      "MRR": 0.02
+    }
+  },
+  "secondary": [
+    "the same two comparisons on the 9 new seeds (45-53) only: seeds 42-44 had been seen, so this is the clean confirmation and is reported next to the primary",
+    "mean over 12 seeds against the 0.10 threshold of PREREG_X6 and the x7b popularity floor 0.019"
+  ],
+  "predictions": {
+    "N1": "NBFNet above the hybrid (0.077) by 0.02 or more",
+    "N2": "NBFNet below DistMult ctx4 with Mondo (0.205) by 0.05 or more",
+    "spread": "large sd (about 0.04), with best epochs in the first half of the budget: the cell overfits the training diseases early"
+  },
+  "decision_rules": {
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

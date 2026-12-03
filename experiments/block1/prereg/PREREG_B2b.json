@@ -1,0 +1,48 @@
+{
+  "experiment": "B2b — Task A: message passing on top of context supervision, and more context for DistMult",
+  "task": "DTI (Task A)",
+  "written": "2026-11-16, after reading B2 and before any B2b training",
+  "plan": "future_works/04_TODO_blocco1.md, section 4, follow-up of B2",
+
+  "motivation": "In B2 the encoder-free DistMult with context triples in the loss became the best feature-less model on Task A (ctx4: MRR 0.502 vs 0.407 E1 DistMult and 0.408 E1 R-GCN), with the gain growing from ratio 1 to 4. R-GCN kept its advantage only on drugs with context but no known target (0.137 vs 0.097). Two questions follow: (1) does message passing add anything once the context is in the loss? (2) does more context help further?",
+
+  "design": {
+    "cells": {
+      "rgcn_ctx4": "E1 R-GCN (flags, config) + context triples in the loss, ratio 4 (experiments/block1/b1_context.py)",
+      "distmult_ctx8": "E1 DistMult + context, ratio 8",
+      "distmult_ctx16": "E1 DistMult + context, ratio 16"
+    },
+    "references": "E1 R-GCN, E1 DistMult, and B2 distmult_ctx4 (results/B2_v1)",
+    "training": "bx_run.py --exp B2b -> train_b1.py --context_loss, --deterministic, no new hyperparameter search, 12 seeds 42-53 paired"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "D1", "variant": "rgcn_ctx4", "reference": "B2:distmult_ctx4", "alternative": "two-sided"},
+      {"id": "D2", "variant": "rgcn_ctx4", "reference": "E1_rgcn", "alternative": "greater"},
+      {"id": "D3", "variant": "distmult_ctx8", "reference": "B2:distmult_ctx4", "alternative": "two-sided"},
+      {"id": "D4", "variant": "distmult_ctx16", "reference": "B2:distmult_ctx4", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported)",
+    "multiplicity": "Holm over D1-D4",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": {
+    "strata": "MRR on drugs with context but no known target (n = 181) and with known targets, from rank dumps, next to E1 R-GCN (0.137 / 0.479), E1 DistMult and B2 ctx4 (0.097 / 0.596)",
+    "also": ["AUROC", "AUPRC", "Hits@k", "warm_MRR"]
+  },
+
+  "predictions": {
+    "D1": "rgcn_ctx4 within B2 distmult_ctx4 -0.03 / +0.03 overall",
+    "D2": "rgcn_ctx4 > E1_rgcn by at least 0.05",
+    "strata": "rgcn_ctx4 keeps the R-GCN level on drugs without target (>= 0.12) while reaching >= 0.55 on drugs with targets: the best of both",
+    "D3/D4": "ctx8 slightly above ctx4 (+0.00 / +0.02), ctx16 not above ctx8 (diminishing returns)"
+  },
+  "decision_rules": {
+    "rgcn_ctx4 best overall or on both strata": "the feature-less reference for phases C-D on Task A becomes R-GCN + context loss",
+    "rgcn_ctx4 not above distmult_ctx4": "the reference becomes the multi-relational DistMult (cheaper); message passing is kept only for the cold-drug question (X3/X6)",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

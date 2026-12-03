@@ -8,7 +8,7 @@ and --deterministic are therefore the released code. No v1 file is modified. Wha
 injected from outside, in two places only:
 
   1. Hyperparameter overrides (--override key=value). The --config block of src/models_params.json
-     is copied into the run folder (b1_models_params.json), the overrides are applied to the copy,
+     is copied into the run folder (b1_hparams.json), the overrides are applied to the copy,
      and the module-level path train_and_eval.models_params_path is pointed at it, so get_model()
      and --train_negative_rate auto read the copy exactly as they read the v1 file.
   2. New models (--model <name> registered in experiments/block1/b1_models.py), built by a wrapper
@@ -24,7 +24,7 @@ dimensions:
         <the E1 flags> --out_dir experiments/block1/results/B1_v1/runs --run_name treats_rgcn_d400
 
 Output: <out_dir>/<run_name>/ with the files train_and_eval.py writes (<model>_params.json,
-<model>_run<i>.pt, <model>_metrics.json) plus b1_models_params.json. Checkpoints are git-ignored.
+<model>_run<i>.pt, <model>_metrics.json) plus b1_hparams.json. Checkpoints are git-ignored.
 Downstream v1 tools that rebuild a model from src/models_params.json (drug_eval.py,
 dump_test_ranks.py) do not know the overrides or the new models: block 1 needs its own rank dump.
 """
@@ -95,6 +95,17 @@ def build_parser(model_choices):
     p.add_argument('--out_dir', type=str, required=True,
                    help=f'Parent folder of the run, inside {RESULTS_ROOT}/ (e.g. {RESULTS_ROOT}/B1_v1/runs).')
     p.add_argument('--run_name', type=str, required=True, help='Name of the run folder inside --out_dir.')
+    p.add_argument('--context_loss', type=float, default=0.0,
+                   help='B2: add RATIO x (supervision positives) context triples to the loss at every epoch '
+                        '(experiments/block1/b1_context.py). 0 = off (v1). Needs --disjoint_supervision > 0.')
+    p.add_argument('--split_file', type=str, default=None,
+                   help='X7: read the train/val/test split of the target relation from this TSV (head, tail, split; '
+                        'entity names), see experiments/block1/b1_split.py. Default: the v1 split.')
+    p.add_argument('--seed_offset', type=int, default=0,
+                   help='Run i uses seed 42 + seed_offset + i (v1: 42 + i). With --runs 1 --seed_offset k, '
+                        'one job trains exactly run k of a 12-seed series (same seed, same fixed split), so '
+                        'a series can be split into one Slurm array task per seed. Checkpoint names keep '
+                        'the v1 pattern <model>_run0.pt.')
     return p
 
 
@@ -170,10 +181,18 @@ def main():
 
     # The v1 module: importing it runs nothing (its CLI lives under `if __name__ == '__main__'`).
     import train_and_eval as tae
-    params_path = os.path.join(run_dir, "b1_models_params.json")
+    params_path = os.path.join(run_dir, "b1_hparams.json")
     with open(params_path, "w", encoding="utf-8") as f:
         json.dump(params_copy(tae.models_params_path, args.config, args.model, overrides, registry), f, indent=4)
     tae.models_params_path = params_path
+    if args.split_file:
+        import b1_split
+        b1_split.install(tae, args.split_file)
+    if args.context_loss > 0:
+        if not args.disjoint_supervision > 0:
+            fail("--context_loss needs --disjoint_supervision > 0 (it hooks the supervision sampler)")
+        import b1_context
+        b1_context.install(tae, args.context_loss)
 
     v1_get_model = tae.get_model
 
@@ -191,10 +210,24 @@ def main():
 
     tae.get_model = get_model
 
+    # X3: the hybrid model needs the training-split degrees before it is built. get_dataset is called by
+    # main() right before get_model; the wrapper only records the training triples (index 4 of its
+    # return value) and returns everything unchanged, so v1 models are not affected.
+    v1_get_dataset = tae.get_dataset
+
+    def get_dataset(*a, **k):
+        out = v1_get_dataset(*a, **k)
+        b1_models.set_train_triplets(out[4])
+        return out
+
+    tae.get_dataset = get_dataset
+
     # What train_and_eval.py's __main__ sets before calling main(), in the same order.
     args.pretrain_epochs, args.freeze_base, args.dry_run, args.rank_after_train = 0, False, False, False
     tae.args = args
     tae.CONFIG_NAME = args.config
+    if args.seed_offset:
+        tae.BASE_SEED = tae.BASE_SEED + args.seed_offset     # read by main() at every run
     print(f"[i] Running on {tae.device}")
     if args.deterministic:
         from src.deterministic_ops import configure
@@ -205,6 +238,7 @@ def main():
 
     record = dict(vars(args))
     record["b1"] = {"script": "experiments/block1/train_b1.py", "overrides": overrides,
+                    "seeds": [tae.BASE_SEED + i for i in range(args.runs)],
                     "block1_model": args.model in registry, "params_file": params_path.replace(os.sep, "/"),
                     "git": git_state(), "pythonhashseed": os.environ.get("PYTHONHASHSEED")}
     with open(model_save_path.replace(".pt", "_params.json"), "w", encoding="utf-8") as f:

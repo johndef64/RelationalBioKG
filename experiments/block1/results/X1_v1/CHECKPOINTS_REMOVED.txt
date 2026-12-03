@@ -1,0 +1,55 @@
+Checkpoints removed 2026-11-23 (user decision; shared disk at 100%).
+Removed only for runs whose per-triple ranks exist and reproduce the MRR in the metrics file (|diff| <= 1e-6).
+Kept: 0 runs without rank dumps (their .pt is the only way to compute per-triple ranks).
+
+bytes	removed file
+55407629	results/X1_v1/runs/dti_complex_s00/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s01/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s02/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s03/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s04/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s05/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s06/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s07/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s08/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s09/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s10/complex_run0.pt
+55407629	results/X1_v1/runs/dti_complex_s11/complex_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s00/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s01/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s02/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s03/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s04/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s05/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s06/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s07/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s08/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s09/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s10/rotate_run0.pt
+55398021	results/X1_v1/runs/dti_rotate_s11/rotate_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s00/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s01/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s02/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s03/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s04/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s05/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s06/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s07/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s08/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s09/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s10/complex_run0.pt
+152234061	results/X1_v1/runs/treats_complex_s11/complex_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s00/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s01/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s02/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s03/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s04/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s05/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s06/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s07/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s08/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s09/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s10/rotate_run0.pt
+152206853	results/X1_v1/runs/treats_rotate_s11/rotate_run0.pt
+
+kept runs:

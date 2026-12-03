@@ -29,7 +29,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=08:00:00
-# no --gres: this job needs no GPU (on iknos it then runs on the head node, see the cluster guide)
+# no --gres: this job needs no GPU (on the cluster it then runs on the head node, see the cluster guide)
 
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"

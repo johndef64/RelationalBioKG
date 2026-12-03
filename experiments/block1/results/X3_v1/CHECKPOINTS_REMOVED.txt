@@ -1,0 +1,67 @@
+Checkpoints removed 2026-11-23 (user decision; shared disk at 100%).
+Removed only for runs whose per-triple ranks exist and reproduce the MRR in the metrics file (|diff| <= 1e-6).
+Kept: 12 runs without rank dumps (their .pt is the only way to compute per-triple ranks).
+
+bytes	removed file
+92666099	results/X3_v1/runs/dti_hybrid_const_s00/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s01/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s02/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s03/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s04/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s05/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s06/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s07/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s08/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s09/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s10/hybrid_const_run0.pt
+92666099	results/X3_v1/runs/dti_hybrid_const_s11/hybrid_const_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s00/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s01/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s02/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s03/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s04/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s05/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s06/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s07/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s08/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s09/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s10/hybrid_kappa_run0.pt
+92666362	results/X3_v1/runs/dti_hybrid_kappa_s11/hybrid_kappa_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s00/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s01/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s02/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s03/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s04/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s05/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s06/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s07/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s08/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s09/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s10/hybrid_const_run0.pt
+127240513	results/X3_v1/runs/treats_hybrid_const_s11/hybrid_const_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s00/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s01/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s02/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s03/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s04/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s05/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s06/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s07/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s08/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s09/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s10/hybrid_kappa_run0.pt
+127240776	results/X3_v1/runs/treats_hybrid_kappa_s11/hybrid_kappa_run0.pt
+
+kept runs:
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s00
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s01
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s02
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s03
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s04
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s05
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s06
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s07
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s08
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s09
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s10
+results/X3_v1/runs/treats_hybrid_kappa_x7b_mondo_s11

@@ -1,0 +1,68 @@
+{
+  "experiment": "B1 — R-GCN 2 x 2: ReZero gate on the neighbour term x embedding dimension",
+  "task": "TREATS (Task B); Task A only after the Task B result, with its own pre-registration",
+  "written": "2026-11-13, before any B1 training (only a 10-epoch memory pilot of gate_d400 was running)",
+  "plan": "future_works/04_TODO_blocco1.md, section 4, priority 1",
+
+  "motivation": "Phase A (experiments/block1/results/PHASE_A.md) measured a collapse of the Task B R-GCN embeddings: the effective rank of z = e*r over the candidate diseases is 0.25 of the dimension against 0.90 for DistMult (X0b v2), and the Dirichlet energy on PPI is 0.37 against 1.00. In E1 the encoder-free DistMult (dim 400) reaches MRR 0.692 and R-GCN (input 200, output 128) 0.348. B1 asks whether that gap is a property of message passing on Task B or of the R-GCN parametrisation: the neighbour term enters at full weight from epoch 0 (no gate), and the dimension is smaller than DistMult's (confounder F2).",
+
+  "design": {
+    "cells": {
+      "E1_rgcn": "v1 R-GCN, E1 dimensions (200 -> 128): the E1 R-GCN run itself, not retrained (models/treats_pkt_taskB_treats.tsv_20260918_151621)",
+      "rgcn_d400": "v1 R-GCN, embedding and output 400",
+      "gate_e1dim": "R-GCN with ReZero gate alpha (init 0) on the neighbour term, E1 dimensions",
+      "gate_d400": "R-GCN with ReZero gate, 400 / 400"
+    },
+    "reference_encoder_free": "E1 DistMult, dim 400 (models/treats_pkt_taskB_treats.tsv_distmult_20260920_212827)",
+    "training": "experiments/block1/train_b1.py = the v1 training loop with the E1 flags (protocol v2: fixed split 42, selection on M, early stopping patience 50, focal + adversarial negatives, disjoint supervision 0.3) and the E1 config PKT-TREATS-best-v2b; only the cell's model / dimension overrides differ. No new hyperparameter search: the E1 learning rate, decay and regularisation are kept for every cell. --deterministic.",
+    "seeds": "12 per cell, seeds 42..53, paired by seed with E1 (same split; seed k of a cell and seed k of E1 share the seed)",
+    "gate_detail": "alpha is one scalar per conv layer (1 layer). The v1 loop uses one AdamW (weight decay 0.05) for all parameters, so weight decay also pulls alpha toward 0, i.e. toward the encoder-free model.",
+    "e1_determinism_note": "E1 was trained without --deterministic, the new cells with it. B0 (experiments/block1/results/B0_v1) measures how far a deterministic rerun of E1 seed 42 lies from the E1 value; that distance is reported next to the B1 results."
+  },
+
+  "primary": {
+    "metric": "test MRR (filtered, type-constrained), as in E1",
+    "comparisons": [
+      {"id": "P1", "variant": "gate_e1dim", "reference": "E1_rgcn", "alternative": "greater"},
+      {"id": "P2", "variant": "gate_d400", "reference": "E1_rgcn", "alternative": "greater"},
+      {"id": "P3", "variant": "rgcn_d400", "reference": "E1_rgcn", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test and Wilcoxon signed-rank over the 12 seed pairs; the t-test is the decision test, Wilcoxon is reported",
+    "multiplicity": "Holm over P1-P3",
+    "alpha_level": 0.05
+  },
+
+  "equivalence": {
+    "margin": {"MRR": 0.02},
+    "comparisons": [
+      {"id": "E1", "variant": "rgcn_d400", "reference": "E1_rgcn", "claim": "dimension alone does not change MRR by more than 0.02"},
+      {"id": "E2", "variant": "gate_d400", "reference": "E1_distmult", "claim": "the gated R-GCN at 400 matches the encoder-free model"}
+    ],
+    "test": "TOST on the paired differences, reported with the 95% paired t interval"
+  },
+
+  "secondary": {
+    "metrics": ["AUROC", "AUPRC", "Hits@1/3/10", "warm_MRR (cold-start triples excluded)",
+                "learned alpha", "effective rank of z / dimension over the candidate diseases (X0b definition)",
+                "Dirichlet energy on PPI (X0b definition)"],
+    "interaction": "gate x dimension on MRR from the 2 x 2 (E1_rgcn, rgcn_d400, gate_e1dim, gate_d400), descriptive: mean differences with 95% intervals",
+    "multiplicity": "none (descriptive)"
+  },
+
+  "predictions": {
+    "P1": "gate_e1dim > E1_rgcn; MRR in [0.45, 0.70]",
+    "P2": "gate_d400 > E1_rgcn; MRR in [0.55, 0.72], i.e. close to the E1 DistMult 0.692",
+    "P3": "rgcn_d400 within E1_rgcn +/- 0.05 (dimension alone is not enough); E1 equivalence expected to hold or to be inconclusive",
+    "E2": "may or may not hold: a gap below 0.05 from DistMult would already count as 'close'",
+    "mechanism": "gated cells: effective rank / dimension well above E1 R-GCN's 0.25 (>= 0.6); Dirichlet energy on PPI closer to DistMult's 1.00 than to 0.37; learned |alpha| small (< 0.5): the model uses little neighbour signal on Task B",
+    "AUROC": "no large change (the E1 AUROCs of R-GCN and DistMult are already close)"
+  },
+
+  "decision_rules": {
+    "P2 confirmed and E2 holds or gap < 0.05": "the Task B cost of context in the thesis is a cost of this parametrisation, not of message passing as such. Next: X3 (degree-dosed gate g(n)) builds on the gate; B1 on Task A with its own pre-registration.",
+    "P1/P2 confirmed but gate_d400 far below DistMult (gap >= 0.10)": "the gate helps but does not remove the collapse: X5 (hub normalisation) and X6 (query-conditioned paths) rise in priority.",
+    "P1 and P2 not confirmed": "the collapse is not a matter of gate or dimension: X6 first, X3 dropped.",
+    "large learned alpha with high MRR": "context is used productively once it enters gradually: report as the main mechanism result.",
+    "any outcome": "reported in full, including the cells that go against the predictions; nothing is rerun to change a result."
+  }
+}

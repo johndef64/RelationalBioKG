@@ -1,0 +1,81 @@
+{
+  "experiment": "X5",
+  "finished": "2026-11-23 01:43:15",
+  "seconds": 2,
+  "host": "gpu-node",
+  "slurm_job": "7053",
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "Z1": {
+      "delta": -0.03715038299560547,
+      "ci_low": -0.08177850268531524,
+      "ci_high": 0.0074777366941043005,
+      "p_t": 0.09410898604734047,
+      "p_w": 0.1513671875,
+      "p_t_adj": 0.09410898604734047,
+      "verdict": "not confirmed",
+      "id": "Z1",
+      "task": "DTI",
+      "variant": "rgcn_symnorm",
+      "reference": "E1_rgcn",
+      "alternative": "two-sided"
+    },
+    "Z2": {
+      "delta": 0.019572777052720387,
+      "ci_low": 0.007787143642702193,
+      "ci_high": 0.03135841046273858,
+      "p_t": 0.0037858849149794804,
+      "p_w": 0.0048828125,
+      "p_t_adj": 0.007571769829958961,
+      "verdict": "confirmed",
+      "id": "Z2",
+      "task": "DTI",
+      "variant": "rgcn_invdeg",
+      "reference": "E1_rgcn",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/block1/prereg/PREREG_X5.json"
+    },
+    {
+      "item": "DTI rgcn_symnorm: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DTI rgcn_invdeg: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn_symnorm'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn_invdeg'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

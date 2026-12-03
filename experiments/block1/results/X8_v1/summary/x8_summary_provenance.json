@@ -1,0 +1,92 @@
+{
+  "experiment": "X8",
+  "finished": "2026-12-01 05:17:56",
+  "seconds": 1,
+  "host": "gpu-node",
+  "slurm_job": "12779",
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "N1": {
+      "delta": 0.028598142166932423,
+      "ci_low": 0.02075570505534719,
+      "ci_high": 0.036440579278517654,
+      "p_t": 6.333021896739909e-06,
+      "p_w": 0.00048828125,
+      "p_t_adj": 1.8999065690219725e-05,
+      "verdict": "confirmed",
+      "id": "N1",
+      "variant": "rgcn_long",
+      "reference": "E1_rgcn",
+      "alternative": "two-sided"
+    },
+    "N2": {
+      "delta": 0.008352711796760559,
+      "ci_low": 0.005380092703067954,
+      "ci_high": 0.011325330890453164,
+      "p_t": 6.864304437979826e-05,
+      "p_w": 0.00048828125,
+      "p_t_adj": 6.864304437979826e-05,
+      "verdict": "confirmed",
+      "id": "N2",
+      "variant": "distmult_long",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    },
+    "N3": {
+      "delta": 0.02149139593044917,
+      "ci_low": 0.014674826245999091,
+      "ci_high": 0.028307965614899247,
+      "p_t": 2.4572330739271024e-05,
+      "p_w": 0.0009765625,
+      "p_t_adj": 4.914466147854205e-05,
+      "verdict": "confirmed",
+      "id": "N3",
+      "variant": "rgcn_long",
+      "reference": "X8:distmult_long",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/block1/prereg/PREREG_X8.json"
+    },
+    {
+      "item": "DTI rgcn_long: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DTI distmult_long: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn_long'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult_long'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

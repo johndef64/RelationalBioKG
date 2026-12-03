@@ -1,0 +1,139 @@
+{
+  "experiment": "X1",
+  "finished": "2026-11-23 02:09:16",
+  "seconds": 13,
+  "host": "gpu-node",
+  "slurm_job": "7059",
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "W1": {
+      "delta": -0.00191906342903773,
+      "ci_low": -0.008308595647123806,
+      "ci_high": 0.004470468789048347,
+      "p_t": 0.5221817921088774,
+      "p_w": 0.5185546875,
+      "p_t_adj": 0.5221817921088774,
+      "verdict": "not confirmed",
+      "id": "W1",
+      "task": "DTI",
+      "variant": "complex",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    },
+    "W2": {
+      "delta": -0.003220622738202413,
+      "ci_low": -0.004453426457441545,
+      "ci_high": -0.0019878190189632815,
+      "p_t": 0.00012838271436824128,
+      "p_w": 0.00146484375,
+      "p_t_adj": 0.00038514814310472385,
+      "verdict": "confirmed",
+      "id": "W2",
+      "task": "TREATS",
+      "variant": "complex",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    },
+    "W3": {
+      "delta": 0.014314927160739899,
+      "ci_low": 0.008316836983644106,
+      "ci_high": 0.020313017337835693,
+      "p_t": 0.00027140028421037034,
+      "p_w": 0.0009765625,
+      "p_t_adj": 0.0005428005684207407,
+      "verdict": "confirmed",
+      "id": "W3",
+      "task": "DTI",
+      "variant": "rotate",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    },
+    "W4": {
+      "delta": -0.1218768705924352,
+      "ci_low": -0.12539218408375952,
+      "ci_high": -0.11836155710111088,
+      "p_t": 2.4353845773148166e-16,
+      "p_w": 0.00048828125,
+      "p_t_adj": 9.741538309259266e-16,
+      "verdict": "confirmed",
+      "id": "W4",
+      "task": "TREATS",
+      "variant": "rotate",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/block1/prereg/PREREG_X1.json"
+    },
+    {
+      "item": "DTI complex: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DTI rotate: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS complex: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS rotate: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'complex'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rotate'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'complex'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rotate'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "experiment": "X3",
+  "finished": "2026-11-23 02:20:19",
+  "seconds": 13,
+  "host": "gpu-node",
+  "slurm_job": "7048",
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "Y1": {
+      "delta": 0.037120831509431206,
+      "ci_low": 0.027898530455689057,
+      "ci_high": 0.04634313256317335,
+      "p_t": 1.2225613323421787e-06,
+      "p_w": 0.000244140625,
+      "p_t_adj": 2.4451226646843575e-06,
+      "verdict": "confirmed",
+      "id": "Y1",
+      "task": "DTI",
+      "variant": "hybrid_kappa",
+      "reference": "E1_rgcn",
+      "alternative": "greater"
+    },
+    "Y2": {
+      "delta": 0.012982835372289022,
+      "ci_low": 0.00626255170343807,
+      "ci_high": 0.019703119041139975,
+      "p_t": 0.0013610308173423486,
+      "p_w": 0.0009765625,
+      "p_t_adj": 0.0013610308173423486,
+      "verdict": "confirmed",
+      "id": "Y2",
+      "task": "DTI",
+      "variant": "hybrid_kappa",
+      "reference": "X3:hybrid_const",
+      "alternative": "two-sided"
+    },
+    "Y3": {
+      "delta": 0.2142223616441091,
+      "ci_low": 0.20270527383542145,
+      "ci_high": 0.22573944945279675,
+      "p_t": 1.1221754773150882e-13,
+      "p_w": 0.000244140625,
+      "p_t_adj": 4.4887019092603527e-13,
+      "verdict": "confirmed",
+      "id": "Y3",
+      "task": "TREATS",
+      "variant": "hybrid_kappa",
+      "reference": "X2:rgcn_dmopt_long",
+      "alternative": "greater"
+    },
+    "Y4": {
+      "delta": 0.07470678004513805,
+      "ci_low": 0.06876494197933161,
+      "ci_high": 0.08064861811094448,
+      "p_t": 8.01583689816733e-12,
+      "p_w": 0.000244140625,
+      "p_t_adj": 2.4047510694501993e-11,
+      "verdict": "confirmed",
+      "id": "Y4",
+      "task": "TREATS",
+      "variant": "hybrid_kappa_x7b_mondo",
+      "reference": "X7c:rgcn_x7b_mondo",
+      "alternative": "greater"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/block1/prereg/PREREG_X3.json"
+    },
+    {
+      "item": "DTI hybrid_kappa: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DTI hybrid_const: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS hybrid_kappa: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS hybrid_const: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS hybrid_kappa_x7b_mondo: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'hybrid_kappa'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'hybrid_const'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'hybrid_kappa'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'hybrid_const'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'hybrid_kappa_x7b_mondo'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

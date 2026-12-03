@@ -12,3 +12,7 @@
 # Example for plain conda:
 #   source "$(conda info --base)/etc/profile.d/conda.sh"
 #   conda activate gnn
+#
+# Keep this last line: a failed block-1 job requeues itself (experiments/block1/slurm/autorequeue.sh). The
+# sbatch scripts source the hook too; site_env.sh carries it to jobs submitted before the hook existed.
+[ -f experiments/block1/slurm/autorequeue.sh ] && source experiments/block1/slurm/autorequeue.sh

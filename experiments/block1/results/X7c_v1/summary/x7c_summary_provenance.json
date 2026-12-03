@@ -1,0 +1,102 @@
+{
+  "experiment": "X7c",
+  "finished": "2026-11-23 01:43:29",
+  "seconds": 8,
+  "host": "gpu-node",
+  "slurm_job": "7032",
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "M1": {
+      "delta": -0.00010763136864018937,
+      "ci_low": -0.0005042964509096206,
+      "ci_high": 0.00028903371362924186,
+      "p_t": 0.7187729593116832,
+      "p_w": 0.74072265625,
+      "p_t_adj": 0.7187729593116832,
+      "verdict": "not confirmed",
+      "id": "M1",
+      "variant": "rgcn_x7b_mondo",
+      "reference": "X7:rgcn_x7b",
+      "alternative": "greater"
+    },
+    "M2": {
+      "delta": 0.004725913206736247,
+      "ci_low": 0.001959859671549627,
+      "ci_high": 0.007491966741922867,
+      "p_t": 0.0015760417057521928,
+      "p_w": 0.00244140625,
+      "p_t_adj": 0.0031520834115043857,
+      "verdict": "confirmed",
+      "id": "M2",
+      "variant": "distmult_x7b_mondo_ctx4",
+      "reference": "X7c:distmult_x7b_ctx4",
+      "alternative": "greater"
+    },
+    "M3": {
+      "delta": 0.1558426801736156,
+      "ci_low": 0.1523327293509123,
+      "ci_high": 0.1593526309963189,
+      "p_t": 1.60872207804364e-17,
+      "p_w": 0.00048828125,
+      "p_t_adj": 4.8261662341309194e-17,
+      "verdict": "confirmed",
+      "id": "M3",
+      "variant": "distmult_x7b_ctx4",
+      "reference": "X7:distmult_x7b",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/block1/prereg/PREREG_X7c.json"
+    },
+    {
+      "item": "TREATS rgcn_x7b_mondo: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS distmult_x7b_ctx4: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS distmult_x7b_mondo_ctx4: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_x7b_mondo'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult_x7b_ctx4'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult_x7b_mondo_ctx4'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "experiment": "X8 — Task A: does early stopping (patience 50) truncate the E1 runs? R-GCN and the encoder-free model with patience 300",
+  "task": "DTI (Task A)",
+  "written": "2026-11-30, before any X8 training",
+  "plan": "thesis update, TICKET 03, decision D3. The result is kept aside: what enters the thesis is decided by the author after reading it",
+
+  "motivation": "X2 showed that on Task B the E1 R-GCN was stopped too early (0.348 -> 0.484 with patience 300). On Task A, across the 12 E1 seeds, the best epoch correlates with the test MRR (0.88 R-GCN, 0.73 encoder-free) and the validation MRR is still slightly rising at the stop (R-GCN 0.366/0.381/0.389 before, 0.392 after). This is post-hoc evidence only: X8 tests it. The Task A tie (0.408 / 0.407) and the 181-triple stratum (0.137 / 0.009) rest on these runs.",
+
+  "design": {
+    "budget": "--epochs 3000 --patience 300 (instead of 1500 / 50)",
+    "cells": {
+      "rgcn_long": "E1 R-GCN recipe, long budget",
+      "distmult_long": "E1 encoder-free (DistMult) recipe, long budget"
+    },
+    "fixed": "every other E1 flag, E1 split, dimensions of each model, --deterministic, 12 seeds 42-53 paired with E1",
+    "not_varied": "learning-rate scheduler (the E1 gamma of each model), dimension, loss"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "N1", "variant": "rgcn_long", "reference": "E1_rgcn", "alternative": "two-sided"},
+      {"id": "N2", "variant": "distmult_long", "reference": "E1_distmult", "alternative": "two-sided"},
+      {"id": "N3", "variant": "rgcn_long", "reference": "X8:distmult_long", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported); all cells share the E1 split and seeds",
+    "multiplicity": "Holm over N1-N3",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": ["MRR on the 181 triples whose drug has context but no known target (per-triple ranks)", "AUROC, AUPRC, Hits@k, warm_MRR", "best epoch and share of seeds at the 3000 cap"],
+
+  "predictions": {
+    "N1": "a gain between 0.00 and +0.04 (E1 R-GCN 0.408)",
+    "N2": "a gain between 0.00 and +0.02 (E1 encoder-free 0.407)",
+    "N3": "within +/-0.03 of each other: the tie survives, possibly with R-GCN slightly ahead",
+    "stratum": "R-GCN stays above 0.10 and the encoder-free model below 0.02 on the 181 triples"
+  },
+  "decision_rules": {
+    "N1 and N2 equivalent within 0.02": "the Task A comparison of the thesis is not affected by early stopping",
+    "N1 or N2 confirmed and larger than 0.02": "the Task A figures are lower bounds, and this is reported as a limitation",
+    "any outcome": "reported in full; the thesis tables do not change; nothing is rerun to change a result."
+  }
+}

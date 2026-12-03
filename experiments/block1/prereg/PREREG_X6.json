@@ -1,0 +1,50 @@
+{
+  "experiment": "X6 — a path-based model (NBFNet) under the E1 protocol: do query-conditioned relational paths fix what node embeddings cannot?",
+  "task": "DTI (Task A, primary, 12 seeds); TREATS (Task B, exploratory, 3 seeds per cell)",
+  "written": "2026-11-18, before any X6 training (pilots of 2 short epochs only check the code: Task A test MRR 0.157 after 100 steps, not used for any decision)",
+  "plan": "future_works/04_TODO_blocco1.md (X6); future_works/MAPPA.md (X6); thesis ch4 Discussion, 'distance' hypothesis",
+
+  "motivation": "Every model of the thesis computes one representation per node, independent of the query drug. Phase A and the thesis point at two failures this cannot fix: on Task A the proteins ranked above the true target are its relatives (aggregation makes them alike: A3, thesis family enrichment 11.8x); on Task B the drugs with context but no known indication are best served by Personalized PageRank (0.086 vs R-GCN 0.005, A4), i.e. by multi-hop paths from the drug, which a 1-layer encoder cannot follow (the thesis 'distance' hypothesis). NBFNet (Zhu et al. 2021) represents every node conditioned on the query drug by a generalised Bellman-Ford over typed paths (6 layers), with no node embedding: it is also fully inductive, so it can be tested on new diseases (X7 x7b with the Mondo hierarchy, X7c graph).",
+
+  "design": {
+    "code": "experiments/block1/b1_nbfnet.py: its own loop on the v1 pieces: train_and_eval.get_dataset (E1 split, same entity ids), SupervisionSampler (disjoint supervision 0.3, supervision edges out of the propagation graph each epoch), focal loss with adversarial negative weighting (alpha 0.25, gamma 3, alpha_adv 2), filtered type-constrained negatives (train_negative_rate of the E1 config: 10 on A, 5 on B), selection on validation M, type-constrained filtered ranking over both directions (rank = #candidates >= true), rank dumps in the v1 format; deterministic segment sums",
+    "model": "NBFNet: dim 32, 6 layers, DistMult messages with query-conditioned relation vectors per layer, sum aggregation, boundary concat, LayerNorm + ReLU + shortcut, MLP score on [h_v, q]; Adam lr 5e-3, no weight decay, no L2 term; 4 positives per step, both directions per positive",
+    "cells": {
+      "DTI nbfnet": "Task A, E1 split, up to 20 epochs over the supervision edges, early stopping patience 4 epochs, 12 seeds",
+      "TREATS nbfnet": "Task B, E1 split, 1000 steps per epoch (4000 supervision positives), up to 15 epochs, patience 4, 3 seeds (exploratory: budget)",
+      "TREATS nbfnet_x7b_mondo": "Task B, split x7b (new diseases) on the X7c graph (Mondo hierarchy), as above, 3 seeds (exploratory)"
+    },
+    "deviations_from_E1": "optimiser and budget are NBFNet's (the v1 recipe is for embedding models); no L2 regulariser; both directions trained for every positive; Task B on a sub-sampled epoch and 3 seeds"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "V1", "task": "DTI", "variant": "nbfnet", "reference": "E1_rgcn", "alternative": "greater"},
+      {"id": "V2", "task": "DTI", "variant": "nbfnet", "reference": "B2:distmult_ctx4", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported); same split and seeds",
+    "multiplicity": "Holm over V1-V2",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": [
+    "Task A strata: drugs with context but no known target (R-GCN 0.137, PPR 0.102), drugs with known targets (DistMult ctx4 0.596)",
+    "Task B E1 split (3 seeds): overall MRR; stratum 'context but no known indication' against PPR 0.086",
+    "Task B x7b + Mondo (3 seeds): against the popularity floor 0.019 and the X7c / X3 cells",
+    "Hits@1 (confusion between relatives shows at the top)"
+  ],
+
+  "predictions": {
+    "V1": "NBFNet above the thesis R-GCN on Task A: 0.42-0.55",
+    "V2": "NBFNet within +/-0.05 of DistMult with context loss (0.502)",
+    "Task A strata": "drugs without known target >= 0.15 (paths from the drug through its context)",
+    "Task B E1 split": "below DistMult (0.69) but above the R-GCN (0.35); on drugs without indications above PPR (0.086)",
+    "Task B x7b + Mondo": "new diseases become predictable through drug -> known indication -> Mondo relative paths: 0.10-0.40"
+  },
+  "decision_rules": {
+    "V1 confirmed": "path-based reasoning is the encoder to carry into HPO v2 for Task A (with the hybrid of X3 as the cheaper alternative)",
+    "Task B x7b + Mondo above 0.10": "the inductive case is solvable with paths and the right context: thesis item N1 gets its positive counterpart (to confirm with 12 seeds if it enters the paper)",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

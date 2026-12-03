@@ -1,0 +1,71 @@
+{
+  "experiment": "X6b",
+  "finished": "2026-12-01 04:44:51",
+  "seconds": 6,
+  "host": "login-node",
+  "slurm_job": "12765",
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "N1": {
+      "delta": 0.04148694886907519,
+      "ci_low": 0.025723211563356826,
+      "ci_high": 0.05725068617479355,
+      "p_t": 0.00012059919325114081,
+      "p_w": 0.0009765625,
+      "p_t_adj": 0.00012059919325114081,
+      "verdict": "confirmed",
+      "id": "N1",
+      "task": "TREATS",
+      "variant": "nbfnet_x7b_mondo",
+      "reference": "X3:hybrid_kappa_x7b_mondo",
+      "alternative": "two-sided"
+    },
+    "N2": {
+      "delta": -0.08688628659502089,
+      "ci_low": -0.1023795864451153,
+      "ci_high": -0.07139298674492647,
+      "p_t": 8.701862864984601e-08,
+      "p_w": 0.00048828125,
+      "p_t_adj": 1.7403725729969203e-07,
+      "verdict": "confirmed",
+      "id": "N2",
+      "task": "TREATS",
+      "variant": "nbfnet_x7b_mondo",
+      "reference": "X7c:distmult_x7b_mondo_ctx4",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/block1/prereg/PREREG_X6b.json"
+    },
+    {
+      "item": "TREATS nbfnet_x7b_mondo: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'nbfnet_x7b_mondo'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

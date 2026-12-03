@@ -1,0 +1,72 @@
+[
+  {
+    "split": "x7a",
+    "file": "experiments/block1/splits/x7a_TREATS.tsv.gz",
+    "n_train": 125343,
+    "n_test": 29106,
+    "n_heads": 4328,
+    "n_tails": 4480,
+    "test_diseases_without_training_edge": 0.0,
+    "heuristics": {
+      "popularity": {
+        "MRR_pess": 0.03478084210600273,
+        "MRR_rand": 0.034827819091297715,
+        "MRR_tail_pess": 0.06624692377046607,
+        "MRR_head_pess": 0.00331476044153939,
+        "MRR_tail_rand": 0.06631799626759745,
+        "MRR_head_rand": 0.0033376419149979963
+      },
+      "CF-drug": {
+        "MRR_pess": 0.08470700143538977,
+        "MRR_rand": 0.0847186272500583,
+        "MRR_tail_pess": 0.11514183798157086,
+        "MRR_head_pess": 0.0542721648892087,
+        "MRR_tail_rand": 0.11515685213330774,
+        "MRR_head_rand": 0.05428040236680888
+      },
+      "CF-target": {
+        "MRR_pess": 0.0803328786691946,
+        "MRR_rand": 0.08035388905396856,
+        "MRR_tail_pess": 0.15079091643969914,
+        "MRR_head_pess": 0.009874840898690042,
+        "MRR_tail_rand": 0.1508132052021085,
+        "MRR_head_rand": 0.009894572905828618
+      }
+    }
+  },
+  {
+    "split": "x7b",
+    "file": "experiments/block1/splits/x7b_TREATS.tsv.gz",
+    "n_train": 117660,
+    "n_test": 33665,
+    "n_heads": 4328,
+    "n_tails": 4480,
+    "test_diseases_without_training_edge": 1.0,
+    "heuristics": {
+      "popularity": {
+        "MRR_pess": 0.019002762395530788,
+        "MRR_rand": 0.019048158794168393,
+        "MRR_tail_pess": 0.00023377519134174586,
+        "MRR_head_pess": 0.03777174959971982,
+        "MRR_tail_rand": 0.00027465691909529013,
+        "MRR_head_rand": 0.0378216606692415
+      },
+      "CF-drug": {
+        "MRR_pess": 0.00023842289902934713,
+        "MRR_rand": 0.00038287125181253644,
+        "MRR_tail_pess": 0.00023377519134174586,
+        "MRR_head_pess": 0.00024307060671694843,
+        "MRR_tail_rand": 0.00027971984426404967,
+        "MRR_head_rand": 0.00048602265936102305
+      },
+      "CF-target": {
+        "MRR_pess": 0.00023842289902934713,
+        "MRR_rand": 0.00038287125181253644,
+        "MRR_tail_pess": 0.00023377519134174586,
+        "MRR_head_pess": 0.00024307060671694843,
+        "MRR_tail_rand": 0.00027971984426404967,
+        "MRR_head_rand": 0.00048602265936102305
+      }
+    }
+  }
+]

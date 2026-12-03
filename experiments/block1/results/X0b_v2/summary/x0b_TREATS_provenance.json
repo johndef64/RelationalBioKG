@@ -1,0 +1,161 @@
+{
+  "experiment": "X0b",
+  "task": "TREATS",
+  "finished": "2026-11-12 14:06:55",
+  "seconds": 1215,
+  "host": "DESKTOP-Q3HO37N",
+  "device": "cuda",
+  "forward_on_cpu": true,
+  "slurm_job": null,
+  "git_commit": "416462aa583c30d8035adc7bde3181a6f37c6470",
+  "git_dirty_tracked": true,
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "torch": "2.7.0+cu128"
+  },
+  "params": {
+    "n_random": 50,
+    "n_sanity": 4000,
+    "min_sanity_auroc": 0.6,
+    "shared_attr_max_members": 500,
+    "mondo_cache_used": true
+  },
+  "inputs": {
+    "tsv": "dataset/PKT_subgraphs/pkt_taskB_treats.tsv.zip",
+    "tsv_sha256": "f590ddf8eb073e5cf30a1fc2c01ecab4f1893e99ea4c06b8b7ef885e4bec8cb1",
+    "models": {
+      "R-GCN": "models/treats_pkt_taskB_treats.tsv_20260918_151621",
+      "CompGCN": "models/treats_pkt_taskB_treats.tsv_compgcn_20260920_123201",
+      "DistMult": "models/treats_pkt_taskB_treats.tsv_distmult_20260920_212827"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0 (entity ids of the checkpoints)",
+      "ok": true,
+      "detail": "PYTHONHASHSEED=0"
+    },
+    {
+      "item": "python package numpy",
+      "ok": true,
+      "detail": "2.2.6"
+    },
+    {
+      "item": "python package pandas",
+      "ok": true,
+      "detail": "2.3.3"
+    },
+    {
+      "item": "python package scipy",
+      "ok": true,
+      "detail": "1.15.3"
+    },
+    {
+      "item": "python package torch",
+      "ok": true,
+      "detail": "2.7.0+cu128"
+    },
+    {
+      "item": "python package ijson",
+      "ok": true,
+      "detail": "3.5.0"
+    },
+    {
+      "item": "python package networkx",
+      "ok": true,
+      "detail": "3.4.2"
+    },
+    {
+      "item": "task graph dataset/PKT_subgraphs/pkt_taskB_treats.tsv.zip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "R-GCN: params json in models/treats_pkt_taskB_treats.tsv_20260918_151621",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "R-GCN: 12 rank dumps in models/treats_pkt_taskB_treats.tsv_20260918_151621/ranks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "CompGCN: params json in models/treats_pkt_taskB_treats.tsv_compgcn_20260920_123201",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "CompGCN: 12 rank dumps in models/treats_pkt_taskB_treats.tsv_compgcn_20260920_123201/ranks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DistMult: params json in models/treats_pkt_taskB_treats.tsv_distmult_20260920_212827",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DistMult: 12 rank dumps in models/treats_pkt_taskB_treats.tsv_distmult_20260920_212827/ranks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "same split parameters in every model folder",
+      "ok": true,
+      "detail": "R-GCN: (42, 1.0, 0.1, 0.2, 'pkt_taskB_treats.tsv.zip'); CompGCN: (42, 1.0, 0.1, 0.2, 'pkt_taskB_treats.tsv.zip'); DistMult: (42, 1.0, 0.1, 0.2, 'pkt_taskB_treats.tsv.zip')"
+    },
+    {
+      "item": "split is the fixed E1 split",
+      "ok": true,
+      "detail": "split_seed=42, undersample_rate=1.0"
+    },
+    {
+      "item": "params tsv is this task graph",
+      "ok": true,
+      "detail": "pkt_taskB_treats.tsv.zip"
+    },
+    {
+      "item": "Mondo hierarchy cache experiments/block1/cache/mondo_rdf_type_edges.tsv",
+      "ok": true,
+      "detail": "edges.zip will not be read"
+    },
+    {
+      "item": "R-GCN: 12 checkpoints rgcn_run0..11.pt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "CompGCN: 12 checkpoints compgcn_run0..11.pt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DistMult: 12 checkpoints distmult_run0..11.pt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "all 36 rank dumps aligned",
+      "ok": true,
+      "detail": "35,117 test triples each"
+    },
+    {
+      "item": "rebuilt test set == rank dumps",
+      "ok": true,
+      "detail": "35,117 pairs"
+    },
+    {
+      "item": "relation TREATS in the graph",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "device",
+      "ok": true,
+      "detail": "cuda (4 GB), forward on CPU"
+    }
+  ]
+}
