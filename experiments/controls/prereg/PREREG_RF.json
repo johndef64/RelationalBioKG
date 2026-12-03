@@ -1,0 +1,34 @@
+{
+  "experiment": "RF — pre-registered replication of the Task B focal-loss finding",
+  "task": "TREATS (Task B)",
+  "written": "2026-11-13, before any RF training",
+  "plan": "future_works/04_TODO_blocco1.md, section 4, priority 3",
+
+  "motivation": "In the thesis ablation (experiments/ablation/TREATS_v1, 5 seeds, deterministic) removing the focal loss (comp_no_focal: --alpha 1.0 --gamma 0.0) raised Task B MRR by +0.082 [95% CI +0.022, +0.143] against comp_full. The pre-registered alternative there was 'less', so the finding is exploratory. RF tests it as a confirmatory hypothesis with 12 seeds.",
+
+  "design": {
+    "variant": "rgcn_nofocal: E1 R-GCN flags and config, plus --alpha 1.0 --gamma 0.0 (the E3 definition)",
+    "reference": "E1 R-GCN (models/treats_pkt_taskB_treats.tsv_20260918_151621), not retrained",
+    "training": "experiments/block1/bx_run.py --exp RF -> train_b1.py, --deterministic",
+    "seeds": "12 (42..53), paired by seed with E1 on the fixed split"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparison": {"id": "R1", "variant": "rgcn_nofocal", "reference": "E1_rgcn", "alternative": "greater"},
+    "tests": "paired t-test (decision) and Wilcoxon (reported)",
+    "alpha_level": 0.05,
+    "multiplicity": "single primary test"
+  },
+  "secondary": ["AUROC", "AUPRC", "Hits@1/3/10", "warm_MRR", "best epoch"],
+
+  "predictions": {
+    "R1": "rgcn_nofocal > E1_rgcn; Delta MRR between +0.04 and +0.10 (E3 point estimate +0.082)",
+    "AUROC": "about +0.01 (E3: 0.892 vs 0.884)"
+  },
+  "decision_rules": {
+    "R1 confirmed": "the focal-loss cost on Task B becomes a confirmed result; for a v2 the loss is a design choice per task, and the B1 cells (trained with focal loss) are read with this in mind.",
+    "R1 not confirmed": "the E3 finding is reported as not replicated (5-seed noise or nondeterminism of E3 vs E1).",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

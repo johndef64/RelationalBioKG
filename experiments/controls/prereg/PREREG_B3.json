@@ -1,0 +1,47 @@
+{
+  "experiment": "B3 — Task B: neighbour term (kept / removed) x optimisation recipe (R-GCN / DistMult)",
+  "task": "TREATS (Task B)",
+  "written": "2026-11-16, after reading B1, RF and B2 and before any B3 training",
+  "plan": "future_works/04_TODO_blocco1.md, section 4 (replaces the B1 decision rule, see 'deviation')",
+
+  "motivation": "B1 did not reduce the neighbour signal: the learned ReZero gate settles at |alpha| ~0.1 while the relation weights grow by ~1/alpha, so ||neighbour term|| / ||self term|| is ~0.5 on the candidate diseases in every cell, gated or not (exploratory analysis, results/B1_v1/summary/b1_TREATS_exploratory.md). The question of B1 — is the Task B gap between R-GCN (0.348) and the encoder-free DistMult (0.692) a cost of message passing? — is therefore still open. RF confirmed that the recipe matters (no focal loss: +0.069 MRR). B3 separates the two: it removes the neighbour term for good (rgcn_selfonly: the forward pass keeps only the self-loop edges, so the encoder is a per-node linear map of the node's own free embedding) and swaps the optimisation hyperparameters of R-GCN for those of the E1 DistMult.",
+
+  "deviation": "The pre-registered decision rule of B1 for 'P1 and P2 not confirmed' was 'X6 first, X3 dropped'. That rule assumed the gate controls the weight of the neighbour term, which the exploratory analysis shows it does not. B3 runs first because it answers the question B1 was meant to answer; X6 is not dropped and stays next in line.",
+
+  "design": {
+    "cells": {
+      "E1_rgcn": "neighbours kept, R-GCN recipe: the E1 R-GCN, not retrained",
+      "rgcn_selfonly": "neighbours removed, R-GCN recipe (E1 config PKT-TREATS-best-v2b rgcn block)",
+      "rgcn_dmopt": "neighbours kept, DistMult recipe: learning rate 0.03, regularisation 0.001, grad norm 1, scheduler gamma 0.997 (the E1 DistMult block; weight decay 0.05 and training negatives 5 are already equal)",
+      "rgcn_selfonly_dmopt": "neighbours removed, DistMult recipe"
+    },
+    "fixed": "E1 R-GCN flags (focal loss as in E1, selection on M, early stopping patience 50, disjoint supervision 0.3), E1 R-GCN dimensions (200 -> 128), --deterministic, 12 seeds 42-53 paired with E1",
+    "not_varied": "dimension (B1: 400 dims destabilise training with the E1 learning rate), focal loss (RF), initialisation"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "S1", "variant": "rgcn_selfonly", "reference": "E1_rgcn", "alternative": "two-sided"},
+      {"id": "S2", "variant": "rgcn_dmopt", "reference": "E1_rgcn", "alternative": "two-sided"},
+      {"id": "S3", "variant": "rgcn_selfonly_dmopt", "reference": "E1_rgcn", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported)",
+    "multiplicity": "Holm over S1-S3",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": ["2 x 2 interaction (descriptive)", "rgcn_selfonly_dmopt vs E1 DistMult", "AUROC, AUPRC, Hits@k, warm_MRR", "best epoch"],
+
+  "predictions": {
+    "S1": "rgcn_selfonly within E1_rgcn -0.03 / +0.10: removing the neighbours does not by itself close the gap (the collapse of X0b is also seen with the gate, where the neighbour term was unchanged, so it cannot be attributed yet; this prediction is weak)",
+    "S2": "rgcn_dmopt > E1_rgcn",
+    "S3": "rgcn_selfonly_dmopt is the best of the three, but below E1 DistMult by more than 0.10 (dimension 128 vs 400 and the shared linear projection remain)",
+    "overall": "the Task B gap is mostly recipe and parametrisation, not message passing as such"
+  },
+  "decision_rules": {
+    "S1 shows a gain >= 0.10": "the neighbour term does cost on Task B: X5 (hub normalisation) and X6 rise; the thesis wording 'context costs on Task B' stands, specified as the 1-layer R-GCN aggregation.",
+    "S1 within +/-0.02 (equivalent) and S2/S3 gain": "the cost is the recipe, not message passing: the thesis comparison is re-read as recipe-confounded; next a joint recipe for both models (X2) before any architecture change.",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "experiment": "B2 — context as supervision for the encoder-free model (multi-relational DistMult)",
+  "task": "DTI (Task A) and TREATS (Task B)",
+  "written": "2026-11-13, before any B2 training (only two 10-epoch pilots were run, to check the code and the memory)",
+  "plan": "future_works/04_TODO_blocco1.md, section 4, priority 1",
+
+  "motivation": "Finding F1: the E1 DistMult is trained on the target relation only, so it never sees the context graph. It is a factorisation of the target matrix, not a multi-relational KGE. Phase A (X0c) showed that a parameter-free random walk (PPR) on the context recovers a large part of the R-GCN advantage on drugs without known targets (Task A: PPR 0.102, R-GCN 0.137, DistMult 0.009) and beats every model on Task B drugs without indications (PPR 0.086, R-GCN 0.005, DistMult 0.034). B2 asks whether the context helps without message passing when it enters the loss.",
+
+  "design": {
+    "cells": {
+      "distmult_ctx1": "E1 DistMult flags and config + context triples in the loss, 1 x the supervision positives per epoch",
+      "distmult_ctx4": "same, 4 x"
+    },
+    "reference": "E1 DistMult of the task (not retrained)",
+    "implementation": "experiments/block1/b1_context.py: context = forward edges of every non-target relation of the training graph, drawn uniformly each epoch; type-constrained filtered negatives per relation; same v1 loss, equal per-triple weight; evaluation unchanged (target relation only, E1 negatives)",
+    "training": "experiments/block1/bx_run.py --exp B2 -> train_b1.py --context_loss RATIO, --deterministic. No new hyperparameter search (E1 DistMult config).",
+    "seeds": "12 per cell (42..53), paired by seed with E1 on the fixed split"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "C1", "task": "DTI", "variant": "distmult_ctx1", "reference": "E1_distmult", "alternative": "two-sided"},
+      {"id": "C2", "task": "DTI", "variant": "distmult_ctx4", "reference": "E1_distmult", "alternative": "two-sided"},
+      {"id": "C3", "task": "TREATS", "variant": "distmult_ctx1", "reference": "E1_distmult", "alternative": "two-sided"},
+      {"id": "C4", "task": "TREATS", "variant": "distmult_ctx4", "reference": "E1_distmult", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported)",
+    "multiplicity": "Holm over C1-C4",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}, "comparisons": ["C1-C4 vs E1 DistMult (TOST)"]},
+
+  "secondary": {
+    "strata": "MRR on the test triples whose drug has context edges but no known target / indication in training (the X0c stratum: Task A n = 181, Task B n = 192), from per-triple rank dumps; compared with E1 DistMult, E1 R-GCN and PPR (X0c v2)",
+    "also": ["AUROC", "AUPRC", "Hits@1/3/10", "warm_MRR", "comparison with E1 R-GCN on the overall MRR"]
+  },
+
+  "predictions": {
+    "C1/C2 (Task A)": "overall MRR within E1 DistMult -0.02 / +0.04 (0.407; the target signal dominates); no big loss",
+    "C3/C4 (Task B)": "overall MRR within E1 DistMult +/- 0.03 (0.692)",
+    "strata": "Task A, drugs without known target: from 0.009 to at least 0.08 (towards PPR 0.102 and R-GCN 0.137); Task B, drugs without indication: from 0.034 to at least the PPR level 0.086. The gain grows from ctx1 to ctx4.",
+    "Task A vs R-GCN": "distmult_ctx at least level with E1 R-GCN (0.408) overall"
+  },
+  "decision_rules": {
+    "strata gain reached with overall MRR held": "context helps through the loss without message passing: the best feature-less reference of phases C-D is the multi-relational DistMult, and the thesis advantage of R-GCN on cold drugs is not specific to message passing.",
+    "overall MRR drops by more than 0.02": "the context competes with the target signal at equal weight: next a loss weight / ratio sweep, not a conclusion against context.",
+    "no strata gain": "the context is useful only through message passing (or multi-hop paths): X6 rises further.",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

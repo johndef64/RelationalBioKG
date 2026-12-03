@@ -1,0 +1,54 @@
+{
+  "experiment": "RF",
+  "finished": "2026-11-16 13:14:17",
+  "seconds": 10,
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "R1": {
+      "delta": 0.06863359113534291,
+      "ci_low": 0.041590325507931014,
+      "ci_high": 0.09567685676275481,
+      "p_t": 8.185880882340714e-05,
+      "p_w": 0.00048828125,
+      "p_t_adj": 8.185880882340714e-05,
+      "verdict": "confirmed",
+      "id": "R1",
+      "variant": "rgcn_nofocal",
+      "reference": "E1_rgcn",
+      "alternative": "greater"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/controls/prereg/PREREG_RF.json"
+    },
+    {
+      "item": "TREATS rgcn_nofocal: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_nofocal'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

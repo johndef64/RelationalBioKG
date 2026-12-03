@@ -1,0 +1,137 @@
+{
+  "experiment": "B2",
+  "finished": "2026-11-14 16:41:45",
+  "seconds": 10,
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "C1": {
+      "delta": 0.07547371834516525,
+      "ci_low": 0.06722138208446005,
+      "ci_high": 0.08372605460587046,
+      "p_t": 4.986380270554264e-10,
+      "p_w": 0.00048828125,
+      "p_t_adj": 9.972760541108528e-10,
+      "verdict": "confirmed",
+      "id": "C1",
+      "task": "DTI",
+      "variant": "distmult_ctx1",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    },
+    "C2": {
+      "delta": 0.09536795814832051,
+      "ci_low": 0.08922096764341551,
+      "ci_high": 0.10151494865322551,
+      "p_t": 1.6271046762936312e-12,
+      "p_w": 0.00048828125,
+      "p_t_adj": 4.881314028880893e-12,
+      "verdict": "confirmed",
+      "id": "C2",
+      "task": "DTI",
+      "variant": "distmult_ctx4",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    },
+    "C3": {
+      "delta": -0.004978070656458537,
+      "ci_low": -0.0062855453935505125,
+      "ci_high": -0.0036705959193665616,
+      "p_t": 4.190403654322311e-06,
+      "p_w": 0.00048828125,
+      "p_t_adj": 4.190403654322311e-06,
+      "verdict": "confirmed",
+      "id": "C3",
+      "task": "TREATS",
+      "variant": "distmult_ctx1",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    },
+    "C4": {
+      "delta": -0.030549938480059307,
+      "ci_low": -0.032012703060198974,
+      "ci_high": -0.02908717389991964,
+      "p_t": 6.31851096019574e-14,
+      "p_w": 0.00048828125,
+      "p_t_adj": 2.527404384078296e-13,
+      "verdict": "confirmed",
+      "id": "C4",
+      "task": "TREATS",
+      "variant": "distmult_ctx4",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/controls/prereg/PREREG_B2.json"
+    },
+    {
+      "item": "DTI distmult_ctx1: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "DTI distmult_ctx4: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS distmult_ctx1: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS distmult_ctx4: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult_ctx1'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult_ctx4'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult_ctx1'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult_ctx4'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('DTI', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

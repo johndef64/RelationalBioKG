@@ -1,0 +1,48 @@
+{
+  "experiment": "X2 (revised) — Task B: budget and common recipe. With an optimisation that does not truncate, how much of the R-GCN / DistMult gap remains?",
+  "task": "TREATS (Task B)",
+  "written": "2026-11-18, after reading B3 and X7 and before any X2 training (pilots only check the flags)",
+  "plan": "future_works/04_TODO_blocco1.md; docs/block1/07 ('Cosa segue') and 08 (why the HPO missed it)",
+
+  "motivation": "B3 (pre-registered): removing the R-GCN neighbour term changes nothing (Delta -0.001), the DistMult optimisation recipe raises R-GCN by +0.080 (0.428), but every rgcn_dmopt seed has its best epoch between 1305 and 1500, i.e. at the 1500-epoch cap, and 9/12 rgcn_selfonly_dmopt seeds were early-stopped (patience 50) on the popularity plateau around epoch 100-165. E1 DistMult also selects its checkpoint at the cap (mean best epoch 1498; X7 the same). Every Task B number of the thesis comparison is therefore truncated by the budget or by early stopping. X2 lifts both limits for the B3 cells and for DistMult.",
+
+  "design": {
+    "budget": "--epochs 3000 --patience 300 (instead of 1500 / 50): no run can be stopped on the initial plateau before 300 epochs without improvement, and the cap is doubled",
+    "cells": {
+      "rgcn_long": "E1 R-GCN recipe, long budget",
+      "rgcn_dmopt_long": "R-GCN with the DistMult recipe of B3 (lr 0.03, regularisation 0.001, grad norm 1, scheduler gamma 0.997), long budget",
+      "rgcn_selfonly_dmopt_long": "R-GCN without the neighbour term (rgcn_selfonly) with the DistMult recipe, long budget",
+      "distmult_long": "E1 DistMult, long budget"
+    },
+    "fixed": "every other E1 flag (focal loss as in E1, selection on M, disjoint supervision 0.3), E1 split, dimensions of each model, --deterministic, 12 seeds 42-53 paired with E1 and B3",
+    "not_varied": "dimension, loss (RF already measures the focal loss), initialisation"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "L1", "variant": "rgcn_dmopt_long", "reference": "B3:rgcn_dmopt", "alternative": "greater"},
+      {"id": "L2", "variant": "distmult_long", "reference": "E1_distmult", "alternative": "two-sided"},
+      {"id": "L3", "variant": "rgcn_selfonly_dmopt_long", "reference": "X2:rgcn_dmopt_long", "alternative": "two-sided"},
+      {"id": "L4", "variant": "rgcn_dmopt_long", "reference": "X2:distmult_long", "alternative": "two-sided"}
+    ],
+    "tests": "paired t-test (decision) and Wilcoxon (reported); all cells share the E1 split and seeds",
+    "multiplicity": "Holm over L1-L4",
+    "alpha_level": 0.05
+  },
+  "equivalence": {"margin": {"MRR": 0.02}},
+  "secondary": ["rgcn_long vs E1 R-GCN", "best epoch and share of seeds at the 3000 cap", "seeds left on the popularity plateau", "AUROC, Hits@k, warm_MRR"],
+
+  "predictions": {
+    "L1": "a longer budget adds to the R-GCN with the DistMult recipe: +0.02 to +0.06 over B3 (0.428)",
+    "L2": "DistMult gains little from doubling the budget: within -0.005 / +0.02 of E1 (0.692)",
+    "L3": "with patience 300 most selfonly seeds leave the plateau and the cell reaches the R-GCN with neighbours: within +/-0.03 (equivalence at +/-0.02 possible but not expected with 12 seeds)",
+    "L4": "a gap remains, R-GCN below DistMult by at least 0.15: the shared projection 200 -> 128 and the dimension are not changed by X2",
+    "secondary": "rgcn_long within 0.00 / +0.03 of E1 R-GCN (the E1 recipe converges early, median best epoch 710)"
+  },
+  "decision_rules": {
+    "L4 gap >= 0.15": "the remaining gap is parametrisation (shared linear projection of free embeddings, dimension), not optimisation budget: HPO v2 must put dimension and projection in the search space; the thesis correction reads 'recipe and parametrisation'.",
+    "L4 gap < 0.10": "the gap of the thesis was mostly optimisation: the thesis correction reads 'the encoder was under-optimised', and HPO v2 must use the full budget.",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

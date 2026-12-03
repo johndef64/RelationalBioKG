@@ -1,0 +1,47 @@
+{
+  "experiment": "X7 — Task B retrained on disease-group splits: how much of Task B is hierarchy memory, and can a model predict a new disease",
+  "task": "TREATS (Task B)",
+  "written": "2026-11-16, before any X7 training (only a 10-epoch pilot to check the split mapping)",
+  "plan": "future_works/04_TODO_blocco1.md, section 4; future_works/02_proposta_esperimenti_X1-X7.md, X7",
+
+  "motivation": "X0a: 25.5% of the E1 Task B test indications are a Mondo parent or child of a training indication of the same drug, 46.9% within 2 steps, and MRR falls with the distance for every model (DistMult 0.840 at 1 step, 0.511 with no hierarchical link; R-GCN 0.440 / 0.239). X7 measures the redundancy by retraining on splits that remove it.",
+
+  "design": {
+    "splits": {
+      "x7a": "lineage split: per drug, indications linked by a Mondo ancestor/descendant relation (transitively) form a group; whole groups go to train/val/test, so no test indication has a lineal relative among the same drug's training indications; every test disease keeps a training indication (as in E1). 125,343 / 13,708 / 29,106 pairs. experiments/block1/splits/x7a_TREATS.tsv.gz, sha256 41320d38015b6e323e4c8e33efc666785168fc26b8c007f2955aff6070d0ac35",
+      "x7b": "new-disease split: whole diseases go to val/test; the 902 test diseases have no training indication. 117,660 / 16,832 / 33,665 pairs. experiments/block1/splits/x7b_TREATS.tsv.gz, sha256 6607c37ac4fbe54a1bc680f613f071e9186b1f8c63495a05cd6f1c7b763189f0",
+      "generator": "experiments/block1/x7_make_splits.py (seed 42), report experiments/block1/splits/x7_TREATS_report.md"
+    },
+    "cells": "E1 DistMult and E1 R-GCN (flags and config of E1, unchanged) on x7a and x7b: distmult_x7a, rgcn_x7a, distmult_x7b, rgcn_x7b",
+    "training": "bx_run.py --exp X7 -> train_b1.py --split_file (experiments/block1/b1_split.py), --deterministic, 12 seeds 42-53; no new hyperparameter search",
+    "pairing": "cells on the same split are paired by seed; a cell against its E1 reference is NOT paired (different test sets): Welch two-sample test"
+  },
+
+  "primary": {
+    "metric": "test MRR",
+    "comparisons": [
+      {"id": "H1", "variant": "distmult_x7a", "reference": "E1_distmult", "alternative": "less", "test": "welch"},
+      {"id": "H2", "variant": "rgcn_x7a", "reference": "E1_rgcn", "alternative": "less", "test": "welch"},
+      {"id": "H3", "variant": "rgcn_x7a", "reference": "X7:distmult_x7a", "alternative": "less"},
+      {"id": "H4", "variant": "rgcn_x7b", "reference": "X7:distmult_x7b", "alternative": "greater"}
+    ],
+    "tests": "H1, H2: Welch t (decision) and Mann-Whitney; H3, H4: paired t (decision) and Wilcoxon",
+    "multiplicity": "Holm over H1-H4",
+    "alpha_level": 0.05
+  },
+  "secondary": ["AUROC, AUPRC, Hits@k", "best epoch", "size of the drop H1 vs H2 (does the gap between the models shrink on x7a?)"],
+
+  "predictions": {
+    "H1": "DistMult drops on x7a, to about 0.45-0.60 (X0a: 0.511 where the test pair has no hierarchical link)",
+    "H2": "R-GCN drops on x7a, to about 0.20-0.30 (X0a: 0.239 with no link)",
+    "H3": "the order stays: R-GCN below DistMult on x7a, with a gap smaller than in E1 (0.344)",
+    "H4": "on new diseases (x7b) DistMult cannot work (an unseen disease keeps its random initial embedding, MRR near 0.01) while R-GCN gives the new disease an embedding from its context (phenotypes, genes): R-GCN > DistMult",
+    "absolute x7b": "both low; R-GCN below 0.15"
+  },
+  "decision_rules": {
+    "H1 and H2 confirmed": "the redundancy of Task B is quantified as the MRR drop; the thesis limitation is reported with the number.",
+    "H4 confirmed": "message passing has a clear role on Task B, for new diseases: the thesis conclusion 'context costs on Task B' is restricted to known diseases. X6/X3 are evaluated on x7b too.",
+    "H4 not confirmed": "no feature-less model predicts new diseases: node features (block 2) become the answer for that case.",
+    "any outcome": "reported in full; nothing is rerun to change a result."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "experiment": "X2",
+  "finished": "2026-11-23 02:03:05",
+  "seconds": 15,
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "L1": {
+      "delta": 0.010725135604540506,
+      "ci_low": 0.009128960661632022,
+      "ci_high": 0.012321310547448991,
+      "p_t": 6.613973551879334e-09,
+      "p_w": 0.000244140625,
+      "p_t_adj": 6.613973551879334e-09,
+      "verdict": "confirmed",
+      "id": "L1",
+      "variant": "rgcn_dmopt_long",
+      "reference": "B3:rgcn_dmopt",
+      "alternative": "greater"
+    },
+    "L2": {
+      "delta": 0.0014736453692118328,
+      "ci_low": 0.0014008190706260733,
+      "ci_high": 0.0015464716677975922,
+      "p_t": 8.931248948096138e-14,
+      "p_w": 0.00048828125,
+      "p_t_adj": 2.7498211609599764e-13,
+      "verdict": "confirmed",
+      "id": "L2",
+      "variant": "distmult_long",
+      "reference": "E1_distmult",
+      "alternative": "two-sided"
+    },
+    "L3": {
+      "delta": -0.24768314386407533,
+      "ci_low": -0.2725372637924498,
+      "ci_high": -0.22282902393570087,
+      "p_t": 1.9811987436931784e-10,
+      "p_w": 0.00048828125,
+      "p_t_adj": 3.962397487386357e-10,
+      "verdict": "confirmed",
+      "id": "L3",
+      "variant": "rgcn_selfonly_dmopt_long",
+      "reference": "X2:rgcn_dmopt_long",
+      "alternative": "two-sided"
+    },
+    "L4": {
+      "delta": -0.2541002929210663,
+      "ci_low": -0.26636099544303693,
+      "ci_high": -0.24183959039909564,
+      "p_t": 6.874552902399941e-14,
+      "p_w": 0.00048828125,
+      "p_t_adj": 2.7498211609599764e-13,
+      "verdict": "confirmed",
+      "id": "L4",
+      "variant": "rgcn_dmopt_long",
+      "reference": "X2:distmult_long",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/controls/prereg/PREREG_X2.json"
+    },
+    {
+      "item": "TREATS rgcn_long: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS rgcn_dmopt_long: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS rgcn_selfonly_dmopt_long: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS distmult_long: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_long'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_dmopt_long'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_selfonly_dmopt_long'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult_long'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

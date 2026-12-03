@@ -1,0 +1,125 @@
+{
+  "experiment": "X7",
+  "finished": "2026-11-17 21:54:20",
+  "seconds": 7,
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "H1": {
+      "delta": -0.19403203576803213,
+      "ci_low": -0.19660597329887916,
+      "ci_high": -0.1914580982371851,
+      "p_t": 2.8832229779322416e-32,
+      "p_w": 1.82922767694855e-05,
+      "test": "welch",
+      "p_t_adj": 1.1532891911728966e-31,
+      "verdict": "confirmed",
+      "id": "H1",
+      "variant": "distmult_x7a",
+      "reference": "E1_distmult",
+      "alternative": "less"
+    },
+    "H2": {
+      "delta": -0.13924895723660785,
+      "ci_low": -0.16594596900840924,
+      "ci_high": -0.11255194546480646,
+      "p_t": 2.638993484571126e-09,
+      "p_w": 1.82922767694855e-05,
+      "test": "welch",
+      "p_t_adj": 5.277986969142252e-09,
+      "verdict": "confirmed",
+      "id": "H2",
+      "variant": "rgcn_x7a",
+      "reference": "E1_rgcn",
+      "alternative": "less"
+    },
+    "H3": {
+      "delta": -0.2884543140729268,
+      "ci_low": -0.30109043517375744,
+      "ci_high": -0.2758181929720962,
+      "p_t": 1.1927393096828776e-14,
+      "p_w": 0.000244140625,
+      "p_t_adj": 3.578217929048633e-14,
+      "verdict": "confirmed",
+      "id": "H3",
+      "variant": "rgcn_x7a",
+      "reference": "X7:distmult_x7a",
+      "alternative": "less"
+    },
+    "H4": {
+      "delta": -0.04240379076024207,
+      "ci_low": -0.044871567198043846,
+      "ci_high": -0.03993601432244029,
+      "p_t": 0.9999999999997331,
+      "p_w": 1.0,
+      "p_t_adj": 0.9999999999997331,
+      "verdict": "not confirmed",
+      "id": "H4",
+      "variant": "rgcn_x7b",
+      "reference": "X7:distmult_x7b",
+      "alternative": "greater"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/controls/prereg/PREREG_X7.json"
+    },
+    {
+      "item": "TREATS distmult_x7a: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS rgcn_x7a: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS distmult_x7b: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS rgcn_x7b: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult_x7a'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_x7a'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult_x7b'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_x7b'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "experiment": "B3",
+  "finished": "2026-11-17 07:22:27",
+  "seconds": 10,
+  "git_commit": "edc45057df9fec302c5173b4e3475ee470bad46b",
+  "git_dirty_tracked": true,
+  "results": {
+    "S1": {
+      "delta": -0.00142344335714976,
+      "ci_low": -0.025404564745121205,
+      "ci_high": 0.022557678030821683,
+      "p_t": 0.8984159327340191,
+      "p_w": 0.90966796875,
+      "p_t_adj": 0.8984159327340191,
+      "verdict": "not confirmed",
+      "id": "S1",
+      "variant": "rgcn_selfonly",
+      "reference": "E1_rgcn",
+      "alternative": "two-sided"
+    },
+    "S2": {
+      "delta": 0.07988560944795609,
+      "ci_low": 0.05966411249415488,
+      "ci_high": 0.1001071064017573,
+      "p_t": 2.933147503373023e-06,
+      "p_w": 0.00048828125,
+      "p_t_adj": 5.866295006746046e-06,
+      "verdict": "confirmed",
+      "id": "S2",
+      "variant": "rgcn_dmopt",
+      "reference": "E1_rgcn",
+      "alternative": "two-sided"
+    },
+    "S3": {
+      "delta": -0.27525134819249314,
+      "ci_low": -0.33270336272897133,
+      "ci_high": -0.21779933365601495,
+      "p_t": 4.340069826983145e-07,
+      "p_w": 0.00048828125,
+      "p_t_adj": 1.3020209480949437e-06,
+      "verdict": "confirmed",
+      "id": "S3",
+      "variant": "rgcn_selfonly_dmopt",
+      "reference": "E1_rgcn",
+      "alternative": "two-sided"
+    }
+  },
+  "checks": [
+    {
+      "item": "PYTHONHASHSEED=0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "item": "pre-registration",
+      "ok": true,
+      "detail": "experiments/controls/prereg/PREREG_B3.json"
+    },
+    {
+      "item": "TREATS rgcn_selfonly: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS rgcn_dmopt: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "TREATS rgcn_selfonly_dmopt: 12 finished seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_selfonly'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_dmopt'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn_selfonly_dmopt'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'rgcn'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "item": "('TREATS', 'distmult'): seeds 42.. in order (pairing)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

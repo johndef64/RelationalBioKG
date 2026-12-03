@@ -186,3 +186,29 @@ experiments/block1/slurm/site_env.sh
 experiments/block1/cache/
 experiments/block1/results/*/ranks/
 experiments/block1/results/**/*.pt
+experiments/block1/results/_*/
+experiments/block1/results/**/ranks/
+experiments/block1/results/*/runs/
+experiments/block1/splits/
+# experiments that entered the thesis: code, pre-registrations and summaries are in experiments/controls/
+experiments/block1/results/B2_v1/
+experiments/block1/results/B3_v1/
+experiments/block1/results/RF_v1/
+experiments/block1/results/X2_v1/
+experiments/block1/results/X7_v1/
+experiments/block1/results/X0a_v1/
+experiments/block1/results/X0c_v1/
+experiments/block1/results/X0c_v2/
+experiments/block1/prereg/PREREG_B2.json
+experiments/block1/prereg/PREREG_B3.json
+experiments/block1/prereg/PREREG_RF.json
+experiments/block1/prereg/PREREG_X2.json
+experiments/block1/prereg/PREREG_X7.json
+
+# control experiments behind the thesis (experiments/controls/README.md): code, pre-registrations and archived summaries
+# are tracked; what the scripts write stays local
+experiments/controls/runs/
+experiments/controls/cache/
+experiments/controls/splits/
+experiments/controls/check_extraction.py
+experiments/controls/results/*.md
